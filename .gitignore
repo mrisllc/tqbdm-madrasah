@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.keys/
+*.pem
+*.key
+*.keystore
+*.jks
+__pycache__/
+.aistudio/
+app/src/main/res/

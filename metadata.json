@@ -1,0 +1,6 @@
+{
+  "name": "TQBM Management & Community System",
+  "description": "Talimul Quran Girls' Madrasa Management and Community System with bilingual Bengali and English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
