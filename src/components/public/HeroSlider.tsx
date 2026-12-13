@@ -63,6 +63,11 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
 
         {/* Slide Copy & Primary Action */}
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 text-white max-w-3xl space-y-3">
+          <div className="text-xs sm:text-sm font-semibold text-amber-300 tracking-wide">
+            {lang === 'bn'
+              ? '২০২৭ শিক্ষাবর্ষে ভর্তি চলছে · নূরানি, ইবতেদায়ি ও দাখিল বিভাগ'
+              : 'Admissions Open for Academic Session 2027 · Noorani, Ibteda\'i & Dakhil'}
+          </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug text-white [text-wrap:balance]">
             {title}
           </h2>

@@ -528,13 +528,13 @@ export const mockGrievances: Grievance[] = [
 export const mockNotices: Notice[] = [
   {
     id: 'not_1',
-    titleBn: '২০২৬ শিক্ষাবর্ষে নূরানি, ইবতেদায়ি ও ৬-৮ শ্রেণিতে সীমিত আসনে ভর্তি বিজ্ঞপ্তি',
-    titleEn: 'Admission Circular for Academic Session 2026: Noorani, Ibteda\'i and Classes 6-8',
-    bodyBn: 'তালীমুল কুরআন বালিকা মাদ্রাসায় ২০২৬ শিক্ষাবর্ষের সকল শ্রেণিতে মেধা যাচাই পরীক্ষার মাধ্যমে ভর্তি কার্যক্রম চলছে। আগ্রহী অভিভাবকগণকে অনলাইন অথবা অফিস থেকে নির্ধারিত ফরম সংগ্রহ করার অনুরোধ করা হলো।',
-    bodyEn: 'Admissions are now open across all divisions through academic assessment. Parents are requested to apply online or collect forms from the admission desk.',
+    titleBn: '২০২৭ শিক্ষাবর্ষে নূরানি, ইবতেদায়ি ও দাখিল শ্রেণিতে সীমিত আসনে ভর্তি বিজ্ঞপ্তি',
+    titleEn: 'Admission Circular for Academic Session 2027: Noorani, Ibteda\'i and Dakhil',
+    bodyBn: 'তালীমুল কুরআন বালিকা দাখিল মাদ্রাসায় ২০২৭ শিক্ষাবর্ষের সকল শ্রেণিতে মেধা যাচাই পরীক্ষার মাধ্যমে ভর্তি কার্যক্রম চলছে। আগ্রহী অভিভাবকগণকে অনলাইন অথবা অফিস থেকে নির্ধারিত ফরম সংগ্রহ করার অনুরোধ করা হলো।',
+    bodyEn: 'Admissions are now open for Academic Session 2027 across all divisions through merit assessment. Parents are requested to apply online or collect forms from the admission desk.',
     category: 'ACADEMIC',
     targetAudience: 'ALL',
-    publishedDate: '2026-02-01',
+    publishedDate: '2026-12-13',
     authorBn: 'অধ্যক্ষ ও পরিচালনা কমিটি',
     authorEn: 'Principal & Managing Committee',
     isEmergency: false

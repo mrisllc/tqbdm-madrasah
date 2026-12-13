@@ -89,7 +89,7 @@ export const translations = {
     statHafiza: 'কুরআনে হাফেজা',
 
     // Admission Form
-    admissionModalTitle: 'নতুন শিক্ষাবর্ষে ভর্তি আবেদন ফরম',
+    admissionModalTitle: '২০২৭ শিক্ষাবর্ষে ভর্তি আবেদন ফরম',
     applicantName: 'শিক্ষার্থীর পূর্ণ নাম',
     guardianName: 'অভিভাবকের নাম',
     guardianPhone: 'অভিভাবকের মোবাইল নম্বর',
@@ -328,7 +328,7 @@ export const translations = {
     statHafiza: 'Quran Hafiza Graduates',
 
     // Admission Form
-    admissionModalTitle: 'New Academic Year Admission Form',
+    admissionModalTitle: 'Academic Session 2027 Admission Form',
     applicantName: 'Applicant Full Name',
     guardianName: 'Guardian Full Name',
     guardianPhone: 'Guardian Mobile Number',

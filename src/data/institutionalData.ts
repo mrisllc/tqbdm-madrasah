@@ -302,3 +302,17 @@ export const galleryItems = [
     captionEn: 'Tafsir, Hadith, and national curriculum textbook collection'
   }
 ];
+
+export const admissionClassOptions = [
+  { value: 'Nursery', labelBn: 'প্লে / নার্সারি', labelEn: 'Play / Nursery' },
+  { value: 'Class 1', labelBn: 'প্রথম শ্রেণি (নূরানি)', labelEn: 'Class 1 (Noorani)' },
+  { value: 'Class 2', labelBn: 'দ্বিতীয় শ্রেণি (নূরানি)', labelEn: 'Class 2 (Noorani)' },
+  { value: 'Class 3', labelBn: 'তৃতীয় শ্রেণি (নূরানি)', labelEn: 'Class 3 (Noorani)' },
+  { value: 'Class 4', labelBn: 'চতুর্থ শ্রেণি (ইবতেদায়ি)', labelEn: "Class 4 (Ibteda'i)" },
+  { value: 'Class 5', labelBn: 'পঞ্চম শ্রেণি (ইবতেদায়ি)', labelEn: "Class 5 (Ibteda'i)" },
+  { value: 'Class 6', labelBn: 'ষষ্ঠ শ্রেণি (দাখিল)', labelEn: 'Class 6 (Dakhil)' },
+  { value: 'Class 7', labelBn: 'সপ্তম শ্রেণি (দাখিল)', labelEn: 'Class 7 (Dakhil)' },
+  { value: 'Class 8', labelBn: 'অষ্টম শ্রেণি (দাখিল)', labelEn: 'Class 8 (Dakhil)' },
+  { value: 'Class 9', labelBn: 'নবম শ্রেণি (দাখিল)', labelEn: 'Class 9 (Dakhil)' }
+];
+
