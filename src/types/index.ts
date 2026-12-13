@@ -5,6 +5,7 @@ export type PublicSection =
   | 'about'
   | 'administration'
   | 'academic'
+  | 'admission'
   | 'notices'
   | 'results'
   | 'gallery'
@@ -293,19 +294,44 @@ export interface AuditLogEntry {
   ipAddress: string;
 }
 
+export type AdmissionStatus = 'Pending' | 'Approved' | 'Rejected';
+
+export interface AdmissionCircular {
+  academicYear: string;
+  startDate: string;
+  endDate: string;
+  isActive: boolean;
+  allowedClasses: string[];
+}
+
 export interface AdmissionApplication {
   id: string;
   trackingId: string;
-  applicantNameBn: string;
-  applicantNameEn: string;
-  targetDepartment: DepartmentCode;
-  targetClass: string;
-  guardianNameBn: string;
-  guardianNameEn: string;
+  academicYear: string;
+  className: string;
+  groupName: 'General' | 'Science' | 'Not Applicable';
+  studentNameBn: string;
+  studentNameEn: string;
+  dob: string;
+  birthRegNo: string;
+  gender: 'Female' | 'Male';
+  bloodGroup: string;
+  previousSchool?: string;
+  previousRollGpa?: string;
+  fatherName: string;
+  fatherNid?: string;
+  motherName: string;
+  motherNid?: string;
   phone: string;
-  previousInstitute?: string;
-  appliedDate: string;
-  status: 'PENDING' | 'VERIFIED' | 'ADMITTED' | 'REJECTED';
+  address: string;
+  permanentAddress: string;
+  photoName: string;
+  photoDataUrl: string;
+  birthCertName?: string;
+  birthCertDataUrl?: string;
+  status: AdmissionStatus;
+  adminRemarks?: string;
+  createdAt: string;
 }
 
 export interface ContactInquiry {

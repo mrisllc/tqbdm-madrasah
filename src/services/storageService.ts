@@ -5,7 +5,6 @@ import {
   ExpenseRecord,
   Grievance,
   AuditLogEntry,
-  AdmissionApplication,
   ContactInquiry,
   AuthSession,
   UserRole
@@ -26,7 +25,6 @@ const STORAGE_KEYS = {
   EXPENSES: 'tqbm_v2_expenses',
   GRIEVANCES: 'tqbm_v2_grievances',
   AUDIT_LOGS: 'tqbm_v2_audit_logs',
-  ADMISSIONS: 'tqbm_v2_admissions',
   INQUIRIES: 'tqbm_v2_inquiries',
   SESSION: 'tqbm_v2_auth_session'
 };
@@ -67,9 +65,6 @@ export const storageRepo = {
 
   getAuditLogs: () => loadState<AuditLogEntry[]>(STORAGE_KEYS.AUDIT_LOGS, mockAuditLogs),
   saveAuditLogs: (data: AuditLogEntry[]) => saveState(STORAGE_KEYS.AUDIT_LOGS, data),
-
-  getAdmissions: () => loadState<AdmissionApplication[]>(STORAGE_KEYS.ADMISSIONS, []),
-  saveAdmissions: (data: AdmissionApplication[]) => saveState(STORAGE_KEYS.ADMISSIONS, data),
 
   getInquiries: () => loadState<ContactInquiry[]>(STORAGE_KEYS.INQUIRIES, []),
   saveInquiries: (data: ContactInquiry[]) => saveState(STORAGE_KEYS.INQUIRIES, data),

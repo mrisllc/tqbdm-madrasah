@@ -16,6 +16,7 @@ import {
   Student,
   ExamMark,
   AdmissionApplication,
+  AdmissionCircular,
   ContactInquiry
 } from '../../types';
 import { getPortalStrings } from '../../i18n/portalStrings';
@@ -25,6 +26,7 @@ import { HeroSlider } from './HeroSlider';
 import { PublicSidebar } from './PublicSidebar';
 import { PublicSubViews } from './PublicSubViews';
 import { PublicModals } from './PublicModals';
+import { AdmissionPage } from './AdmissionPage';
 
 interface PublicPortalProps {
   lang: Language;
@@ -35,8 +37,8 @@ interface PublicPortalProps {
   projects: DonorProject[];
   students: Student[];
   marks: ExamMark[];
-  admissionModalOpen: boolean;
-  setAdmissionModalOpen: (open: boolean) => void;
+  circular: AdmissionCircular;
+  admissions: AdmissionApplication[];
   onSaveAdmission: (application: AdmissionApplication) => void;
   onSaveInquiry: (inquiry: ContactInquiry) => void;
 }
@@ -49,8 +51,8 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
   notices,
   students,
   marks,
-  admissionModalOpen,
-  setAdmissionModalOpen,
+  circular,
+  admissions,
   onSaveAdmission,
   onSaveInquiry
 }) => {
@@ -59,7 +61,6 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
 
   const [selectedNotice, setSelectedNotice] = useState<Notice | null>(null);
   const [leaderModalRole, setLeaderModalRole] = useState<'chairman' | 'superintendent' | null>(null);
-  const [selectedDept, setSelectedDept] = useState<'NOORANI' | 'IBTEDA_I' | 'SECONDARY'>('NOORANI');
 
   const quickBoxes: {
     id: string;
@@ -111,7 +112,7 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
       {activeSection === 'home' && (
         <HeroSlider
           lang={lang}
-          onOpenAdmission={() => setAdmissionModalOpen(true)}
+          onOpenAdmission={() => onSelectSection('admission')}
           onViewResults={() => onSelectSection('results')}
         />
       )}
@@ -225,10 +226,7 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
                       </p>
                     </div>
                     <button
-                      onClick={() => {
-                        setSelectedDept(dept.code);
-                        setAdmissionModalOpen(true);
-                      }}
+                      onClick={() => onSelectSection('admission')}
                       className="text-xs font-bold text-[#0F5132] hover:text-[#D97706] inline-flex items-center gap-1 cursor-pointer"
                     >
                       <span>{p.onlineApplyBtn}</span>
@@ -238,6 +236,13 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
                 ))}
               </section>
             </>
+          ) : activeSection === 'admission' ? (
+            <AdmissionPage
+              lang={lang}
+              circular={circular}
+              applications={admissions}
+              onSubmitApplication={onSaveAdmission}
+            />
           ) : (
             <PublicSubViews
               lang={lang}
@@ -248,7 +253,7 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
               marks={marks}
               onSelectNotice={(n) => setSelectedNotice(n)}
               onSaveInquiry={onSaveInquiry}
-              onOpenAdmission={() => setAdmissionModalOpen(true)}
+              onOpenAdmission={() => onSelectSection('admission')}
             />
           )}
         </div>
@@ -267,10 +272,6 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
         onCloseNotice={() => setSelectedNotice(null)}
         leaderModalRole={leaderModalRole}
         onCloseLeader={() => setLeaderModalRole(null)}
-        admissionModalOpen={admissionModalOpen}
-        onCloseAdmission={() => setAdmissionModalOpen(false)}
-        initialDept={selectedDept}
-        onSaveAdmission={onSaveAdmission}
       />
     </div>
   );

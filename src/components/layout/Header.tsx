@@ -33,6 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'about', label: p.menuAbout },
     { id: 'administration', label: p.menuAdmin },
     { id: 'academic', label: p.menuAcademic },
+    { id: 'admission', label: p.menuAdmission },
     { id: 'notices', label: p.menuNotices },
     { id: 'results', label: p.menuResults },
     { id: 'gallery', label: p.menuGallery },

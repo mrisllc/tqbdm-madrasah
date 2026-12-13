@@ -1,12 +1,25 @@
 import React, { useState } from 'react';
 import { Shield, FileCheck, History, Search, Plus, X } from 'lucide-react';
-import { Language, UserRole, AuditLogEntry } from '../../types';
+import {
+  Language,
+  UserRole,
+  AuditLogEntry,
+  AdmissionApplication,
+  AdmissionCircular,
+  AdmissionStatus
+} from '../../types';
 import { translations } from '../../i18n/translations';
+import { getAdmissionStrings } from '../../i18n/admissionStrings';
+import { AdmissionAdminTab } from './AdmissionAdminTab';
 
 interface AdminConsoleProps {
   lang: Language;
   activeRole: UserRole;
   auditLogs: AuditLogEntry[];
+  admissionCircular: AdmissionCircular;
+  admissions: AdmissionApplication[];
+  onUpdateCircular: (circular: AdmissionCircular) => void;
+  onUpdateAdmissionStatus: (id: string, status: AdmissionStatus, remarks?: string) => void;
 }
 
 interface CommitteeMeeting {
@@ -22,9 +35,18 @@ interface CommitteeMeeting {
   attendeesCount: number;
 }
 
-export const AdminConsole: React.FC<AdminConsoleProps> = ({ lang, activeRole, auditLogs }) => {
+export const AdminConsole: React.FC<AdminConsoleProps> = ({
+  lang,
+  activeRole,
+  auditLogs,
+  admissionCircular,
+  admissions,
+  onUpdateCircular,
+  onUpdateAdmissionStatus
+}) => {
   const t = translations[lang];
-  const [activeTab, setActiveTab] = useState<'MEETINGS' | 'AUDIT'>('MEETINGS');
+  const admStr = getAdmissionStrings(lang);
+  const [activeTab, setActiveTab] = useState<'MEETINGS' | 'ADMISSIONS' | 'AUDIT'>('ADMISSIONS');
   const [auditSearch, setAuditSearch] = useState('');
   const [newMeetingModal, setNewMeetingModal] = useState(false);
 
@@ -115,7 +137,17 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({ lang, activeRole, au
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-200 gap-4">
+      <div className="flex flex-wrap border-b border-slate-200 gap-4">
+        <button
+          onClick={() => setActiveTab('ADMISSIONS')}
+          className={`pb-3 text-xs font-semibold transition-colors cursor-pointer ${
+            activeTab === 'ADMISSIONS'
+              ? 'text-[#0F5132] border-b-2 border-[#0F5132]'
+              : 'text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          {admStr.adminTabLabel}
+        </button>
         <button
           onClick={() => setActiveTab('MEETINGS')}
           className={`pb-3 text-xs font-semibold transition-colors cursor-pointer ${
@@ -137,6 +169,17 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({ lang, activeRole, au
           {t.auditLogsTab}
         </button>
       </div>
+
+      {/* Tab 0: Online Admissions & Circular */}
+      {activeTab === 'ADMISSIONS' && (
+        <AdmissionAdminTab
+          lang={lang}
+          circular={admissionCircular}
+          admissions={admissions}
+          onUpdateCircular={onUpdateCircular}
+          onUpdateStatus={onUpdateAdmissionStatus}
+        />
+      )}
 
       {/* Tab 1: Meetings & Resolutions */}
       {activeTab === 'MEETINGS' && (

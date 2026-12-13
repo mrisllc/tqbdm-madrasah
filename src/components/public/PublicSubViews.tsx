@@ -30,7 +30,7 @@ import { formatNumber, translations } from '../../i18n/translations';
 
 interface PublicSubViewsProps {
   lang: Language;
-  section: Exclude<PublicSection, 'home'>;
+  section: Exclude<PublicSection, 'home' | 'admission'>;
   departments: Department[];
   notices: Notice[];
   students: Student[];

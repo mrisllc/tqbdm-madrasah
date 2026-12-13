@@ -16,6 +16,8 @@ import {
   Grievance,
   AuditLogEntry,
   AdmissionApplication,
+  AdmissionCircular,
+  AdmissionStatus,
   ContactInquiry
 } from './types';
 import { formatNumber } from './i18n/translations';
@@ -26,6 +28,7 @@ import {
   mockDonorProjects
 } from './data/mockData';
 import { storageRepo, applyInvoicePayment } from './services/storageService';
+import { admissionRepo } from './services/admissionService';
 
 import { TopUtilityBar } from './components/layout/TopUtilityBar';
 import { Header } from './components/layout/Header';
@@ -51,7 +54,6 @@ export default function App() {
   const [session, setSession] = useState<AuthSession | null>(() => storageRepo.getSession());
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [toolsModalOpen, setToolsModalOpen] = useState(false);
-  const [admissionModalOpen, setAdmissionModalOpen] = useState(false);
 
   // Persistent Data States
   const [students, setStudents] = useState<Student[]>(() => storageRepo.getStudents());
@@ -60,7 +62,8 @@ export default function App() {
   const [expenses, setExpenses] = useState<ExpenseRecord[]>(() => storageRepo.getExpenses());
   const [grievances, setGrievances] = useState<Grievance[]>(() => storageRepo.getGrievances());
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>(() => storageRepo.getAuditLogs());
-  const [admissions, setAdmissions] = useState<AdmissionApplication[]>(() => storageRepo.getAdmissions());
+  const [admissionCircular, setAdmissionCircular] = useState<AdmissionCircular>(() => admissionRepo.getCircular());
+  const [admissions, setAdmissions] = useState<AdmissionApplication[]>(() => admissionRepo.getApplications());
   const [inquiries, setInquiries] = useState<ContactInquiry[]>(() => storageRepo.getInquiries());
 
   useEffect(() => storageRepo.saveStudents(students), [students]);
@@ -69,7 +72,8 @@ export default function App() {
   useEffect(() => storageRepo.saveExpenses(expenses), [expenses]);
   useEffect(() => storageRepo.saveGrievances(grievances), [grievances]);
   useEffect(() => storageRepo.saveAuditLogs(auditLogs), [auditLogs]);
-  useEffect(() => storageRepo.saveAdmissions(admissions), [admissions]);
+  useEffect(() => admissionRepo.saveCircular(admissionCircular), [admissionCircular]);
+  useEffect(() => admissionRepo.saveApplications(admissions), [admissions]);
   useEffect(() => storageRepo.saveInquiries(inquiries), [inquiries]);
   useEffect(() => storageRepo.saveSession(session), [session]);
 
@@ -190,9 +194,34 @@ export default function App() {
     addAuditEntry(
       'ADMISSION_APPLIED',
       'Admissions',
-      `নতুন অনলাইন ভর্তি আবেদন ${app.trackingId} জমা হয়েছে।`,
-      `Online admission application ${app.trackingId} submitted.`
+      `নতুন অনলাইন ভর্তি আবেদন ${app.trackingId} (${app.studentNameBn}) জমা হয়েছে।`,
+      `Online admission application ${app.trackingId} (${app.studentNameEn}) submitted.`
     );
+  };
+
+  const handleUpdateCircular = (updated: AdmissionCircular) => {
+    setAdmissionCircular(updated);
+    addAuditEntry(
+      'CIRCULAR_UPDATED',
+      'Admissions',
+      `${updated.academicYear} শিক্ষাবর্ষের ভর্তি সার্কুলার হালনাগাদ করা হয়েছে (${updated.isActive ? 'চালু' : 'বন্ধ'})।`,
+      `Admission circular for ${updated.academicYear} updated (${updated.isActive ? 'Active' : 'Closed'}).`
+    );
+  };
+
+  const handleUpdateAdmissionStatus = (id: string, status: AdmissionStatus, remarks?: string) => {
+    const target = admissions.find((a) => a.id === id);
+    setAdmissions((prev) =>
+      prev.map((a) => (a.id === id ? { ...a, status, adminRemarks: remarks } : a))
+    );
+    if (target) {
+      addAuditEntry(
+        `ADMISSION_${status.toUpperCase()}`,
+        'Admissions',
+        `ভর্তি আবেদন ${target.trackingId} (${target.studentNameBn}) — ${status} করা হয়েছে।`,
+        `Admission application ${target.trackingId} (${target.studentNameEn}) marked ${status}.`
+      );
+    }
   };
 
   const handleSaveInquiry = (inquiry: ContactInquiry) => {
@@ -222,7 +251,8 @@ export default function App() {
         onLogout={handleLogout}
         onOpenAdmission={() => {
           setIsManagementView(false);
-          setAdmissionModalOpen(true);
+          setActivePublicSection('admission');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onOpenToolsModal={() => setToolsModalOpen(true)}
       />
@@ -251,8 +281,8 @@ export default function App() {
             projects={mockDonorProjects}
             students={students}
             marks={mockExamMarks}
-            admissionModalOpen={admissionModalOpen}
-            setAdmissionModalOpen={setAdmissionModalOpen}
+            circular={admissionCircular}
+            admissions={admissions}
             onSaveAdmission={handleSaveAdmission}
             onSaveInquiry={handleSaveInquiry}
           />
@@ -296,7 +326,15 @@ export default function App() {
               <CommunityModule lang={lang} projects={mockDonorProjects} />
             )}
             {activeAdminTab === 'admin' && (
-              <AdminConsole lang={lang} activeRole={activeRole} auditLogs={auditLogs} />
+              <AdminConsole
+                lang={lang}
+                activeRole={activeRole}
+                auditLogs={auditLogs}
+                admissionCircular={admissionCircular}
+                admissions={admissions}
+                onUpdateCircular={handleUpdateCircular}
+                onUpdateAdmissionStatus={handleUpdateAdmissionStatus}
+              />
             )}
           </div>
         )}
