@@ -1,15 +1,14 @@
 {
-  "name": "react-example",
+  "name": "tqbm-madrasah-portal",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build && python3 scripts/patch_and_sign_apk.py",
-    "build:web": "vite build",
-    "build:apk": "python3 scripts/patch_and_sign_apk.py",
-    "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "build": "vite build",
+    "sync:android": "rm -rf android/app/src/main/assets/www && mkdir -p android/app/src/main/assets/www && cp -r dist/* android/app/src/main/assets/www/",
+    "preview": "vite preview --port=3000 --host=0.0.0.0",
+    "clean": "rm -rf dist server.js android/build android/app/build android/app/src/main/assets/www",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

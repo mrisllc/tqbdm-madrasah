@@ -13,4 +13,10 @@ coverage/
 *.jks
 __pycache__/
 .aistudio/
-app/src/main/res/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/www/
+*.apk
+*.aab
+

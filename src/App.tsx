@@ -49,9 +49,11 @@ import { FinanceModule } from './components/finance/FinanceModule';
 import { GuardianPortal } from './components/guardian/GuardianPortal';
 import { AdminConsole } from './components/admin/AdminConsole';
 import { CommunityModule } from './components/community/CommunityModule';
+import { useOnlineStatus } from './hooks/usePWAInstall';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('bn');
+  const isOnline = useOnlineStatus();
   const [activePublicSection, setActivePublicSection] = useState<PublicSection>('home');
   const [isManagementView, setIsManagementView] = useState(false);
   const [activeAdminTab, setActiveAdminTab] = useState<AdminViewTab>('students');
@@ -162,7 +164,18 @@ export default function App() {
     setExpenses((prev) =>
       prev.map((e) =>
         e.id === expenseId
-          ? { ...e, status: 'APPROVED', approvedBy: activeRole === 'PRINCIPAL' ? 'সুপারিনটেনডেন্ট' : 'পরিচালনা কমিটি' }
+          ? {
+              ...e,
+              status: 'APPROVED',
+              approvedBy:
+                lang === 'bn'
+                  ? activeRole === 'PRINCIPAL'
+                    ? 'সুপারিনটেনডেন্ট'
+                    : 'পরিচালনা কমিটি'
+                  : activeRole === 'PRINCIPAL'
+                  ? 'Superintendent'
+                  : 'Managing Committee'
+            }
           : e
       )
     );
@@ -446,6 +459,17 @@ export default function App() {
         lang={lang}
         onLoginSuccess={handleLoginSuccess}
       />
+
+      {!isOnline && (
+        <div className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white shadow-lg print:hidden">
+          <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+          <span>
+            {lang === 'bn'
+              ? 'অফলাইন মোড — সংরক্ষিত তথ্য প্রদর্শিত হচ্ছে।'
+              : 'Offline Mode — Cached data is active.'}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

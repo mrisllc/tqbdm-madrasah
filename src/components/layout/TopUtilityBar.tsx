@@ -66,8 +66,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
             title={t.toolsModalTitle}
             className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 rounded border border-emerald-700/60 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span role="img" aria-label="Tools">🧰</span>
-            <span className="hidden sm:inline font-numeric">APK</span>
+            <span role="img" aria-label="Install App">🧰</span>
+            <span className="hidden sm:inline">{lang === 'bn' ? 'অ্যাপ ইনস্টল' : 'Install App'}</span>
           </button>
 
           <button

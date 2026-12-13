@@ -75,10 +75,10 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
             <button
               onClick={onOpenToolsModal}
-              className="text-amber-300 hover:text-amber-200 font-semibold inline-flex items-center gap-1 cursor-pointer"
+              className="text-amber-300 hover:text-amber-200 font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <span>🧰</span>
-              <span>{lang === 'bn' ? 'অ্যান্ড্রয়েড এপিকে (/app-debug.apk)' : 'Android APK (/app-debug.apk)'}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>{lang === 'bn' ? 'অ্যাপ ইনস্টল করুন (PWA)' : 'Install App (PWA)'}</span>
             </button>
           </div>
         </div>

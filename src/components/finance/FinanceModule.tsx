@@ -65,8 +65,8 @@ export const FinanceModule: React.FC<FinanceModuleProps> = ({
       amount: finalAmount,
       paymentMethod: paymentMethod,
       paymentDate: new Date().toISOString().split('T')[0],
-      collectedBy: 'মোহাম্মদ তরিকুল ইসলাম (হিসাবরক্ষক)',
-      verifiedBy: 'মাওলানা রফিকুল ইসলাম (প্রধান শিক্ষক)'
+      collectedBy: lang === 'bn' ? 'মোহাম্মদ তরিকুল ইসলাম (হিসাবরক্ষক)' : 'Mohammad Tariqul Islam (Accountant)',
+      verifiedBy: lang === 'bn' ? 'মাওলানা রফিকুল ইসলাম (প্রধান শিক্ষক)' : 'Maulana Rafiqul Islam (Principal)'
     };
 
     onCollectPayment(newReceipt);

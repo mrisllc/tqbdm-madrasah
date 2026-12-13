@@ -245,7 +245,7 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({
                     required
                     value={nameBn}
                     onChange={(e) => setNameBn(e.target.value)}
-                    placeholder="মারিয়াম আক্তার"
+                    placeholder={lang === 'bn' ? 'মারিয়াম আক্তার' : 'Mariam Akter'}
                     className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
                   />
                 </div>
@@ -314,7 +314,7 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({
                         setGuardianNameBn(e.target.value);
                       }
                     }}
-                    placeholder="অভিভাবক"
+                    placeholder={lang === 'bn' ? 'অভিভাবক' : 'Guardian Name'}
                     className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
                   />
                 </div>
