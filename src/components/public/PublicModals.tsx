@@ -1,11 +1,11 @@
 import React from 'react';
-import { Printer, X } from 'lucide-react';
-import { Language, Notice } from '../../types';
-import { leadershipMessages } from '../../data/institutionalData';
+import { Printer, FileDown, X } from 'lucide-react';
+import { Language, Notice, SiteSettings } from '../../types';
 import { getPortalStrings } from '../../i18n/portalStrings';
 
 interface PublicModalsProps {
   lang: Language;
+  siteSettings: SiteSettings;
   selectedNotice: Notice | null;
   onCloseNotice: () => void;
   leaderModalRole: 'chairman' | 'superintendent' | null;
@@ -14,13 +14,36 @@ interface PublicModalsProps {
 
 export const PublicModals: React.FC<PublicModalsProps> = ({
   lang,
+  siteSettings,
   selectedNotice,
   onCloseNotice,
   leaderModalRole,
   onCloseLeader
 }) => {
   const p = getPortalStrings(lang);
-  const activeLeader = leaderModalRole ? leadershipMessages[leaderModalRole] : null;
+
+  const activeLeader =
+    leaderModalRole === 'chairman'
+      ? {
+          nameBn: siteSettings.chairmanNameBn,
+          nameEn: siteSettings.chairmanNameEn,
+          titleBn: siteSettings.chairmanTitleBn,
+          titleEn: siteSettings.chairmanTitleEn,
+          image: siteSettings.chairmanImage,
+          fullBn: siteSettings.chairmanFullBn || siteSettings.chairmanShortBn,
+          fullEn: siteSettings.chairmanFullEn || siteSettings.chairmanShortEn
+        }
+      : leaderModalRole === 'superintendent'
+      ? {
+          nameBn: siteSettings.superNameBn,
+          nameEn: siteSettings.superNameEn,
+          titleBn: siteSettings.superTitleBn,
+          titleEn: siteSettings.superTitleEn,
+          image: siteSettings.superImage,
+          fullBn: siteSettings.superFullBn || siteSettings.superShortBn,
+          fullEn: siteSettings.superFullEn || siteSettings.superShortEn
+        }
+      : null;
 
   return (
     <>
@@ -30,6 +53,16 @@ export const PublicModals: React.FC<PublicModalsProps> = ({
             <div className="flex items-center justify-between px-6 py-4 bg-[#0F5132] text-white print:hidden">
               <h3 className="text-sm font-bold">{p.noticeModalTitle}</h3>
               <div className="flex items-center gap-2">
+                {selectedNotice.fileDataUrl && (
+                  <a
+                    href={selectedNotice.fileDataUrl}
+                    download={selectedNotice.fileName || 'notice-attachment'}
+                    className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold bg-[#D97706] text-white rounded"
+                  >
+                    <FileDown className="w-3.5 h-3.5" />
+                    <span>{lang === 'bn' ? 'সংযুক্তি' : 'Attachment'}</span>
+                  </a>
+                )}
                 <button
                   onClick={() => window.print()}
                   className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold bg-white text-[#0F5132] rounded cursor-pointer"
@@ -54,6 +87,11 @@ export const PublicModals: React.FC<PublicModalsProps> = ({
               <p className="text-sm text-slate-700 leading-relaxed">
                 {lang === 'bn' ? selectedNotice.bodyBn : selectedNotice.bodyEn}
               </p>
+              {selectedNotice.filePath && (
+                <p className="text-[11px] font-numeric text-slate-400 border-t border-slate-100 pt-2">
+                  {selectedNotice.filePath}
+                </p>
+              )}
             </div>
           </div>
         </div>

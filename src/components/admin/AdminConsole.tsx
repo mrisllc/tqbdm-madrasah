@@ -6,11 +6,16 @@ import {
   AuditLogEntry,
   AdmissionApplication,
   AdmissionCircular,
-  AdmissionStatus
+  AdmissionStatus,
+  Notice,
+  SiteSettings
 } from '../../types';
 import { translations } from '../../i18n/translations';
 import { getAdmissionStrings } from '../../i18n/admissionStrings';
+import { getPortalModulesStrings } from '../../i18n/portalModulesStrings';
 import { AdmissionAdminTab } from './AdmissionAdminTab';
+import { NoticeAcademicTab } from './NoticeAcademicTab';
+import { SiteSettingsTab } from './SiteSettingsTab';
 
 interface AdminConsoleProps {
   lang: Language;
@@ -20,6 +25,12 @@ interface AdminConsoleProps {
   admissions: AdmissionApplication[];
   onUpdateCircular: (circular: AdmissionCircular) => void;
   onUpdateAdmissionStatus: (id: string, status: AdmissionStatus, remarks?: string) => void;
+  notices: Notice[];
+  onPublishNotice: (notice: Notice) => void;
+  onDeleteNotice: (id: string) => void;
+  siteSettings: SiteSettings;
+  onSaveSiteSettings: (settings: SiteSettings) => void;
+  onResetSiteSettings: () => void;
 }
 
 interface CommitteeMeeting {
@@ -42,11 +53,18 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
   admissionCircular,
   admissions,
   onUpdateCircular,
-  onUpdateAdmissionStatus
+  onUpdateAdmissionStatus,
+  notices,
+  onPublishNotice,
+  onDeleteNotice,
+  siteSettings,
+  onSaveSiteSettings,
+  onResetSiteSettings
 }) => {
   const t = translations[lang];
   const admStr = getAdmissionStrings(lang);
-  const [activeTab, setActiveTab] = useState<'MEETINGS' | 'ADMISSIONS' | 'AUDIT'>('ADMISSIONS');
+  const modStr = getPortalModulesStrings(lang);
+  const [activeTab, setActiveTab] = useState<'ADMISSIONS' | 'NOTICES' | 'SETTINGS' | 'MEETINGS' | 'AUDIT'>('ADMISSIONS');
   const [auditSearch, setAuditSearch] = useState('');
   const [newMeetingModal, setNewMeetingModal] = useState(false);
 
@@ -149,6 +167,26 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           {admStr.adminTabLabel}
         </button>
         <button
+          onClick={() => setActiveTab('NOTICES')}
+          className={`pb-3 text-xs font-semibold transition-colors cursor-pointer ${
+            activeTab === 'NOTICES'
+              ? 'text-[#0F5132] border-b-2 border-[#0F5132]'
+              : 'text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          {lang === 'bn' ? 'নোটিশ, রুটিন ও সিলেবাস' : 'Notices, Routines & Syllabus'}
+        </button>
+        <button
+          onClick={() => setActiveTab('SETTINGS')}
+          className={`pb-3 text-xs font-semibold transition-colors cursor-pointer ${
+            activeTab === 'SETTINGS'
+              ? 'text-[#0F5132] border-b-2 border-[#0F5132]'
+              : 'text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          {modStr.settingsTabLabel}
+        </button>
+        <button
           onClick={() => setActiveTab('MEETINGS')}
           className={`pb-3 text-xs font-semibold transition-colors cursor-pointer ${
             activeTab === 'MEETINGS'
@@ -178,6 +216,24 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
           admissions={admissions}
           onUpdateCircular={onUpdateCircular}
           onUpdateStatus={onUpdateAdmissionStatus}
+        />
+      )}
+
+      {activeTab === 'NOTICES' && (
+        <NoticeAcademicTab
+          lang={lang}
+          notices={notices}
+          onPublishNotice={onPublishNotice}
+          onDeleteNotice={onDeleteNotice}
+        />
+      )}
+
+      {activeTab === 'SETTINGS' && (
+        <SiteSettingsTab
+          lang={lang}
+          settings={siteSettings}
+          onSaveSettings={onSaveSiteSettings}
+          onResetSettings={onResetSiteSettings}
         />
       )}
 

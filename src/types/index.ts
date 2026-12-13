@@ -149,6 +149,8 @@ export interface Subject {
   teacherNameEn: string;
 }
 
+export type BmebGrade = 'A+' | 'A' | 'A-' | 'B' | 'C' | 'D' | 'F';
+
 export interface ExamMark {
   id: string;
   studentId: string;
@@ -158,10 +160,36 @@ export interface ExamMark {
   subjectNameEn: string;
   marksObtained: number;
   totalMarks: number;
-  grade: 'A+' | 'A' | 'A-' | 'B' | 'C' | 'F';
+  grade: BmebGrade;
   gpa: number;
   teacherRemarksBn: string;
   teacherRemarksEn: string;
+}
+
+export interface StudentResultRecord {
+  id: string;
+  academicYear: string;
+  examName: string;
+  className: string;
+  rollNo: number;
+  studentName: string;
+  marksJson: Record<string, number>;
+  totalMarks: number;
+  gpa: number;
+  status: 'Passed' | 'Failed';
+  createdAt: string;
+}
+
+export interface ResultPdfSheet {
+  id: string;
+  academicYear: string;
+  examName: string;
+  className: string;
+  title: string;
+  fileName: string;
+  filePath: string;
+  fileDataUrl?: string;
+  publishedDate: string;
 }
 
 export type PaymentStatus = 'PAID' | 'DUE' | 'PARTIAL';
@@ -256,6 +284,8 @@ export interface Grievance {
   feedbackCommentEn?: string;
 }
 
+export type NoticePortalCategory = 'Notice' | 'Class_Routine' | 'Exam_Routine' | 'Syllabus';
+
 export interface Notice {
   id: string;
   titleBn: string;
@@ -263,11 +293,46 @@ export interface Notice {
   bodyBn: string;
   bodyEn: string;
   category: 'ACADEMIC' | 'ADMIN' | 'EXAM' | 'EMERGENCY' | 'RECRUITMENT';
+  portalCategory?: NoticePortalCategory;
+  className?: string | null;
+  fileName?: string;
+  filePath?: string;
+  fileDataUrl?: string;
+  isBreaking?: boolean;
   targetAudience: 'ALL' | 'STUDENTS' | 'TEACHERS' | 'GUARDIANS' | 'PUBLIC';
   publishedDate: string;
   authorBn: string;
   authorEn: string;
   isEmergency?: boolean;
+}
+
+export interface SiteSettings {
+  madrasahNameBn: string;
+  madrasahNameEn: string;
+  logoUrl: string;
+  phone: string;
+  phoneBn: string;
+  email: string;
+  addressBn: string;
+  addressEn: string;
+  chairmanNameBn: string;
+  chairmanNameEn: string;
+  chairmanTitleBn: string;
+  chairmanTitleEn: string;
+  chairmanImage: string;
+  chairmanShortBn: string;
+  chairmanShortEn: string;
+  chairmanFullBn: string;
+  chairmanFullEn: string;
+  superNameBn: string;
+  superNameEn: string;
+  superTitleBn: string;
+  superTitleEn: string;
+  superImage: string;
+  superShortBn: string;
+  superShortEn: string;
+  superFullBn: string;
+  superFullEn: string;
 }
 
 export interface DonorProject {

@@ -1,18 +1,20 @@
 import React from 'react';
 import { MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
-import { Language, PublicSection } from '../../types';
+import { Language, PublicSection, SiteSettings } from '../../types';
 import { institutionProfile } from '../../data/institutionalData';
 import { getPortalStrings } from '../../i18n/portalStrings';
 import { translations, formatNumber } from '../../i18n/translations';
 
 interface FooterProps {
   lang: Language;
+  siteSettings: SiteSettings;
   onSelectPublicSection: (section: PublicSection) => void;
   onOpenToolsModal: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   lang,
+  siteSettings,
   onSelectPublicSection,
   onOpenToolsModal
 }) => {
@@ -25,21 +27,21 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Column 1: Address & Contact */}
         <div className="space-y-3">
           <h4 className="text-base font-bold text-white">
-            {lang === 'bn' ? institutionProfile.nameBn : institutionProfile.nameEn}
+            {lang === 'bn' ? siteSettings.madrasahNameBn : siteSettings.madrasahNameEn}
           </h4>
           <p className="text-xs text-emerald-200 leading-relaxed">{t.tagline}</p>
           <div className="space-y-2 text-xs text-emerald-100 pt-1">
             <p className="flex items-start gap-2">
               <MapPin className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
-              <span>{lang === 'bn' ? institutionProfile.addressBn : institutionProfile.addressEn}</span>
+              <span>{lang === 'bn' ? siteSettings.addressBn : siteSettings.addressEn}</span>
             </p>
             <p className="flex items-center gap-2 font-numeric">
               <Phone className="w-4 h-4 text-amber-300 shrink-0" />
-              <span>{lang === 'bn' ? institutionProfile.officePhoneBn : institutionProfile.phone}</span>
+              <span>{lang === 'bn' ? siteSettings.phoneBn : siteSettings.phone}</span>
             </p>
             <p className="flex items-center gap-2 font-numeric">
               <Mail className="w-4 h-4 text-amber-300 shrink-0" />
-              <span>{institutionProfile.email}</span>
+              <span>{siteSettings.email}</span>
             </p>
           </div>
         </div>

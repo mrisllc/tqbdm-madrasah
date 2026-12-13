@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Menu, X, ShieldCheck } from 'lucide-react';
-import { Language, PublicSection, AdminViewTab, AuthSession } from '../../types';
+import { Language, PublicSection, AdminViewTab, AuthSession, SiteSettings } from '../../types';
 import { institutionProfile } from '../../data/institutionalData';
 import { getPortalStrings } from '../../i18n/portalStrings';
 import { translations } from '../../i18n/translations';
 
 interface HeaderProps {
   lang: Language;
+  siteSettings: SiteSettings;
   activePublicSection: PublicSection;
   onSelectPublicSection: (section: PublicSection) => void;
   isManagementView: boolean;
@@ -17,6 +18,7 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   lang,
+  siteSettings,
   activePublicSection,
   onSelectPublicSection,
   isManagementView,
@@ -68,19 +70,27 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => handlePublicClick('home')}
           className="flex items-center gap-3 text-left cursor-pointer group focus:outline-hidden"
         >
-          {/* Traditional Madrasah Crest SVG */}
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#0F5132] text-amber-300 flex items-center justify-center shrink-0 shadow-xs border border-emerald-900">
-            <svg className="w-7 h-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M32 8L40 20H54L44 30L48 44L32 36L16 44L20 30L10 20H24L32 8Z" strokeLinejoin="round" />
-              <path d="M18 48C23 45 28 45 32 48C36 45 41 45 46 48V54C41 51 36 51 32 54C28 51 23 51 18 54V48Z" fill="currentColor" opacity="0.25" />
-              <circle cx="32" cy="28" r="4" fill="currentColor" />
-            </svg>
-          </div>
+          {/* Traditional Madrasah Crest or Uploaded Logo */}
+          {siteSettings.logoUrl ? (
+            <img
+              src={siteSettings.logoUrl}
+              alt={lang === 'bn' ? siteSettings.madrasahNameBn : siteSettings.madrasahNameEn}
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-cover shrink-0 shadow-xs border border-emerald-900"
+            />
+          ) : (
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#0F5132] text-amber-300 flex items-center justify-center shrink-0 shadow-xs border border-emerald-900">
+              <svg className="w-7 h-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M32 8L40 20H54L44 30L48 44L32 36L16 44L20 30L10 20H24L32 8Z" strokeLinejoin="round" />
+                <path d="M18 48C23 45 28 45 32 48C36 45 41 45 46 48V54C41 51 36 51 32 54C28 51 23 51 18 54V48Z" fill="currentColor" opacity="0.25" />
+                <circle cx="32" cy="28" r="4" fill="currentColor" />
+              </svg>
+            </div>
+          )}
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-2.5">
               <h1 className="text-base sm:text-xl font-bold text-[#0F5132] group-hover:text-[#14532D] tracking-tight leading-snug">
-                {lang === 'bn' ? institutionProfile.nameBn : institutionProfile.nameEn}
+                {lang === 'bn' ? siteSettings.madrasahNameBn : siteSettings.madrasahNameEn}
               </h1>
               {lang === 'bn' && (
                 <span className="hidden lg:inline font-arabic text-sm text-amber-700 font-bold">
@@ -89,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({
               )}
             </div>
             <p className="text-[11px] sm:text-xs text-slate-600 truncate">
-              {lang === 'bn' ? institutionProfile.addressBn : institutionProfile.addressEn}
+              {lang === 'bn' ? siteSettings.addressBn : siteSettings.addressEn}
             </p>
           </div>
         </button>

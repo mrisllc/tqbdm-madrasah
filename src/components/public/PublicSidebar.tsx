@@ -1,16 +1,18 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ExternalLink, PhoneCall, Volume2, Square, User, BookOpen } from 'lucide-react';
-import { Language } from '../../types';
-import { leadershipMessages, govtLinks, emergencyHotlines } from '../../data/institutionalData';
+import { Language, SiteSettings } from '../../types';
+import { govtLinks, emergencyHotlines } from '../../data/institutionalData';
 import { getPortalStrings } from '../../i18n/portalStrings';
 
 interface PublicSidebarProps {
   lang: Language;
+  siteSettings: SiteSettings;
   onReadLeaderMessage: (role: 'chairman' | 'superintendent') => void;
 }
 
 export const PublicSidebar: React.FC<PublicSidebarProps> = ({
   lang,
+  siteSettings,
   onReadLeaderMessage
 }) => {
   const p = getPortalStrings(lang);
@@ -87,8 +89,24 @@ export const PublicSidebar: React.FC<PublicSidebarProps> = ({
     }
   };
 
-  const chairman = leadershipMessages.chairman;
-  const superintendent = leadershipMessages.superintendent;
+  const chairman = {
+    nameBn: siteSettings.chairmanNameBn,
+    nameEn: siteSettings.chairmanNameEn,
+    titleBn: siteSettings.chairmanTitleBn,
+    titleEn: siteSettings.chairmanTitleEn,
+    image: siteSettings.chairmanImage,
+    shortBn: siteSettings.chairmanShortBn,
+    shortEn: siteSettings.chairmanShortEn
+  };
+  const superintendent = {
+    nameBn: siteSettings.superNameBn,
+    nameEn: siteSettings.superNameEn,
+    titleBn: siteSettings.superTitleBn,
+    titleEn: siteSettings.superTitleEn,
+    image: siteSettings.superImage,
+    shortBn: siteSettings.superShortBn,
+    shortEn: siteSettings.superShortEn
+  };
 
   return (
     <aside className="space-y-6">

@@ -16,9 +16,12 @@ export const BreakingTicker: React.FC<BreakingTickerProps> = ({
 }) => {
   const p = getPortalStrings(lang);
 
-  if (notices.length === 0) return null;
+  const breakingOnly = notices.filter(
+    (n) => (!n.portalCategory || n.portalCategory === 'Notice') && n.isBreaking !== false
+  );
+  if (breakingOnly.length === 0) return null;
 
-  const tickerNotices = [...notices, ...notices];
+  const tickerNotices = [...breakingOnly, ...breakingOnly];
 
   return (
     <div className="bg-emerald-950 text-white border-b border-emerald-900">

@@ -18,17 +18,23 @@ import {
   AdmissionApplication,
   AdmissionCircular,
   AdmissionStatus,
+  StudentResultRecord,
+  ResultPdfSheet,
+  Notice,
+  SiteSettings,
   ContactInquiry
 } from './types';
 import { formatNumber } from './i18n/translations';
 import {
   mockDepartments,
   mockExamMarks,
-  mockNotices,
   mockDonorProjects
 } from './data/mockData';
 import { storageRepo, applyInvoicePayment } from './services/storageService';
 import { admissionRepo } from './services/admissionService';
+import { resultRepo } from './services/resultService';
+import { noticeRepo } from './services/noticeService';
+import { settingsRepo } from './services/settingsService';
 
 import { TopUtilityBar } from './components/layout/TopUtilityBar';
 import { Header } from './components/layout/Header';
@@ -64,6 +70,10 @@ export default function App() {
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>(() => storageRepo.getAuditLogs());
   const [admissionCircular, setAdmissionCircular] = useState<AdmissionCircular>(() => admissionRepo.getCircular());
   const [admissions, setAdmissions] = useState<AdmissionApplication[]>(() => admissionRepo.getApplications());
+  const [results, setResults] = useState<StudentResultRecord[]>(() => resultRepo.getResults());
+  const [resultPdfs, setResultPdfs] = useState<ResultPdfSheet[]>(() => resultRepo.getPdfSheets());
+  const [notices, setNotices] = useState<Notice[]>(() => noticeRepo.getNotices());
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(() => settingsRepo.getSettings());
   const [inquiries, setInquiries] = useState<ContactInquiry[]>(() => storageRepo.getInquiries());
 
   useEffect(() => storageRepo.saveStudents(students), [students]);
@@ -74,6 +84,10 @@ export default function App() {
   useEffect(() => storageRepo.saveAuditLogs(auditLogs), [auditLogs]);
   useEffect(() => admissionRepo.saveCircular(admissionCircular), [admissionCircular]);
   useEffect(() => admissionRepo.saveApplications(admissions), [admissions]);
+  useEffect(() => resultRepo.saveResults(results), [results]);
+  useEffect(() => resultRepo.savePdfSheets(resultPdfs), [resultPdfs]);
+  useEffect(() => noticeRepo.saveNotices(notices), [notices]);
+  useEffect(() => settingsRepo.saveSettings(siteSettings), [siteSettings]);
   useEffect(() => storageRepo.saveInquiries(inquiries), [inquiries]);
   useEffect(() => storageRepo.saveSession(session), [session]);
 
@@ -224,6 +238,57 @@ export default function App() {
     }
   };
 
+  const handleAddResult = (record: StudentResultRecord) => {
+    setResults((prev) => [
+      record,
+      ...prev.filter(
+        (r) =>
+          !(
+            r.academicYear === record.academicYear &&
+            r.examName === record.examName &&
+            r.className === record.className &&
+            r.rollNo === record.rollNo
+          )
+      )
+    ]);
+    addAuditEntry(
+      'RESULT_PUBLISHED',
+      'Results',
+      `${record.className} রোল ${record.rollNo} (${record.studentName})-এর ফলাফল প্রকাশিত (GPA ${record.gpa.toFixed(2)}, ${record.status})।`,
+      `Published result for ${record.className} Roll ${record.rollNo} (${record.studentName}), GPA ${record.gpa.toFixed(2)}, ${record.status}.`
+    );
+  };
+
+  const handleAddPdfSheet = (sheet: ResultPdfSheet) => {
+    setResultPdfs((prev) => [sheet, ...prev]);
+    addAuditEntry(
+      'RESULT_PDF_UPLOADED',
+      'Results',
+      `রেজাল্ট শিট PDF প্রকাশিত: ${sheet.title}`,
+      `Result sheet PDF uploaded: ${sheet.title}`
+    );
+  };
+
+  const handlePublishNotice = (notice: Notice) => {
+    setNotices((prev) => [notice, ...prev]);
+    addAuditEntry(
+      'NOTICE_PUBLISHED',
+      'Notices & Academic',
+      `${notice.portalCategory || 'Notice'} প্রকাশিত: ${notice.titleBn}`,
+      `Published ${notice.portalCategory || 'Notice'}: ${notice.titleEn}`
+    );
+  };
+
+  const handleSaveSiteSettings = (updated: SiteSettings) => {
+    setSiteSettings(updated);
+    addAuditEntry(
+      'SETTINGS_UPDATED',
+      'Site Settings',
+      'প্রতিষ্ঠানের ডাইনামিক সেটিংস, লোগো ও বাণী হালনাগাদ করা হয়েছে।',
+      'Dynamic institutional settings, logo, and leadership messages updated.'
+    );
+  };
+
   const handleSaveInquiry = (inquiry: ContactInquiry) => {
     setInquiries((prev) => [inquiry, ...prev]);
   };
@@ -244,6 +309,7 @@ export default function App() {
       <TopUtilityBar
         lang={lang}
         setLang={setLang}
+        siteSettings={siteSettings}
         session={session}
         isManagementView={isManagementView}
         onToggleManagementView={() => setIsManagementView((prev) => !prev)}
@@ -259,6 +325,7 @@ export default function App() {
 
       <Header
         lang={lang}
+        siteSettings={siteSettings}
         activePublicSection={activePublicSection}
         onSelectPublicSection={(sec) => {
           setIsManagementView(false);
@@ -277,10 +344,11 @@ export default function App() {
             activeSection={activePublicSection}
             onSelectSection={setActivePublicSection}
             departments={mockDepartments}
-            notices={mockNotices}
+            notices={notices}
             projects={mockDonorProjects}
-            students={students}
-            marks={mockExamMarks}
+            results={results}
+            resultPdfs={resultPdfs}
+            siteSettings={siteSettings}
             circular={admissionCircular}
             admissions={admissions}
             onSaveAdmission={handleSaveAdmission}
@@ -300,7 +368,16 @@ export default function App() {
               <AttendanceModule lang={lang} students={students} />
             )}
             {activeAdminTab === 'exams' && (
-              <ExamMarksModule lang={lang} students={students} marks={mockExamMarks} />
+              <ExamMarksModule
+                lang={lang}
+                students={students}
+                marks={mockExamMarks}
+                publishedResults={results}
+                resultPdfs={resultPdfs}
+                onAddResult={handleAddResult}
+                onAddPdfSheet={handleAddPdfSheet}
+                onDeleteResult={(id) => setResults((prev) => prev.filter((r) => r.id !== id))}
+              />
             )}
             {activeAdminTab === 'finance' && (
               <FinanceModule
@@ -334,6 +411,12 @@ export default function App() {
                 admissions={admissions}
                 onUpdateCircular={handleUpdateCircular}
                 onUpdateAdmissionStatus={handleUpdateAdmissionStatus}
+                notices={notices}
+                onPublishNotice={handlePublishNotice}
+                onDeleteNotice={(id) => setNotices((prev) => prev.filter((n) => n.id !== id))}
+                siteSettings={siteSettings}
+                onSaveSiteSettings={handleSaveSiteSettings}
+                onResetSiteSettings={() => setSiteSettings(settingsRepo.resetSettings())}
               />
             )}
           </div>
@@ -342,6 +425,7 @@ export default function App() {
 
       <Footer
         lang={lang}
+        siteSettings={siteSettings}
         onSelectPublicSection={(sec) => {
           setIsManagementView(false);
           setActivePublicSection(sec);

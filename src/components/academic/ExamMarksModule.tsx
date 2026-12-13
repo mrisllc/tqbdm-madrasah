@@ -1,20 +1,33 @@
 import React, { useState } from 'react';
-import { Award, Printer, CheckCircle, FileText, X } from 'lucide-react';
-import { Language, Student, ExamMark } from '../../types';
+import { Award, Printer, FileText, X, Trash2 } from 'lucide-react';
+import { Language, Student, ExamMark, StudentResultRecord, ResultPdfSheet } from '../../types';
 import { translations, formatNumber } from '../../i18n/translations';
+import { getPortalModulesStrings } from '../../i18n/portalModulesStrings';
+import { ResultEntryForm } from './ResultEntryForm';
 
 interface ExamMarksModuleProps {
   lang: Language;
   students: Student[];
   marks: ExamMark[];
+  publishedResults: StudentResultRecord[];
+  resultPdfs: ResultPdfSheet[];
+  onAddResult: (record: StudentResultRecord) => void;
+  onAddPdfSheet: (sheet: ResultPdfSheet) => void;
+  onDeleteResult: (id: string) => void;
 }
 
 export const ExamMarksModule: React.FC<ExamMarksModuleProps> = ({
   lang,
   students,
-  marks
+  marks,
+  publishedResults,
+  resultPdfs,
+  onAddResult,
+  onAddPdfSheet,
+  onDeleteResult
 }) => {
   const t = translations[lang];
+  const m = getPortalModulesStrings(lang);
   const [selectedTerm, setSelectedTerm] = useState<'FIRST_TERM' | 'MID_TERM' | 'ANNUAL' | 'HIFZ_EVAL'>('ANNUAL');
   const [selectedStudentId, setSelectedStudentId] = useState<string>('TQBM-2026-001');
   const [reportCardOpen, setReportCardOpen] = useState(false);
@@ -52,6 +65,41 @@ export const ExamMarksModule: React.FC<ExamMarksModuleProps> = ({
           <FileText className="w-4 h-4" />
           <span>{t.generateReportCardBtn}</span>
         </button>
+      </div>
+
+      {/* Dynamic Marksheet & Full PDF Result Sheet Entry */}
+      <ResultEntryForm
+        lang={lang}
+        onAddResult={onAddResult}
+        onAddPdfSheet={onAddPdfSheet}
+      />
+
+      {/* Recently Published Portal Results */}
+      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+        <div className="px-4 py-3 bg-[#0F5132] text-white flex items-center justify-between text-xs font-bold">
+          <span>{lang === 'bn' ? 'প্রকাশিত ফলাফল ও মার্কশিট তালিকা' : 'Published Portal Results'} ({formatNumber(publishedResults.length, lang)})</span>
+          <span>{lang === 'bn' ? 'PDF শিট:' : 'PDF Sheets:'} {formatNumber(resultPdfs.length, lang)}</span>
+        </div>
+        <div className="divide-y divide-slate-100">
+          {publishedResults.slice(0, 8).map((res) => (
+            <div key={res.id} className="px-4 py-3 flex items-center justify-between gap-3 text-xs">
+              <div>
+                <span className="font-bold text-slate-900">{res.studentName}</span>
+                <span className="text-slate-400 mx-2">·</span>
+                <span className="font-numeric text-slate-600">{res.academicYear} · {res.className} · {lang === 'bn' ? 'রোল' : 'Roll'} {res.rollNo}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="font-numeric font-bold text-[#0F5132]">GPA {res.gpa.toFixed(2)}</span>
+                <span className={`px-2 py-0.5 rounded font-bold text-[11px] ${res.status === 'Passed' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
+                  {res.status}
+                </span>
+                <button onClick={() => onDeleteResult(res.id)} className="text-slate-400 hover:text-rose-600 cursor-pointer" title="Delete">
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Control Strip */}
@@ -201,7 +249,7 @@ export const ExamMarksModule: React.FC<ExamMarksModuleProps> = ({
                   {lang === 'bn' ? 'তালীমুল কুরআন বালিকা মাদ্রাসা' : "Talimul Quran Girls' Madrasa"}
                 </h1>
                 <p className="text-xs text-slate-600 font-medium">
-                  {lang === 'bn' ? 'তেতৈয়া জলিয়া বাপের পাড়া, খুরুশকুল, কক্সবাজার সদর · স্থাপিত: ২০১২' : 'Tetoiya Jalia Baper Para, Khurushkul, Cox\'s Bazar Sadar · Estd: 2012'}
+                  {lang === 'bn' ? 'তেতৈয়া জলিয়া বাপের পাড়া, খুরুশকুল, কক্সবাজার সদর · স্থাপিত: ০১/০১/২০১৫' : 'Tetoiya Jalia Baper Para, Khurushkul, Cox\'s Bazar Sadar · Estd: 01/01/2015'}
                 </p>
                 <div className="inline-block px-3 py-1 bg-slate-100 text-slate-900 font-bold text-xs uppercase tracking-wider rounded mt-2">
                   {t.reportCardTitle} - {t[`term_${selectedTerm}` as keyof typeof t]}

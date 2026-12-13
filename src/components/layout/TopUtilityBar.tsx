@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone, Lock, FilePlus2, Globe, LogOut, LayoutDashboard } from 'lucide-react';
-import { Language, AuthSession } from '../../types';
+import { Language, AuthSession, SiteSettings } from '../../types';
 import { institutionProfile } from '../../data/institutionalData';
 import { getPortalStrings } from '../../i18n/portalStrings';
 import { formatNumber, translations } from '../../i18n/translations';
@@ -8,6 +8,7 @@ import { formatNumber, translations } from '../../i18n/translations';
 interface TopUtilityBarProps {
   lang: Language;
   setLang: (lang: Language) => void;
+  siteSettings: SiteSettings;
   session: AuthSession | null;
   isManagementView: boolean;
   onToggleManagementView: () => void;
@@ -20,6 +21,7 @@ interface TopUtilityBarProps {
 export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   lang,
   setLang,
+  siteSettings,
   session,
   isManagementView,
   onToggleManagementView,
@@ -47,12 +49,12 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           </span>
           <span className="text-emerald-400/50 hidden md:inline" aria-hidden="true">|</span>
           <a
-            href={`tel:${institutionProfile.phone}`}
+            href={`tel:${siteSettings.phone}`}
             className="hidden md:inline-flex items-center gap-1 hover:text-amber-200 transition-colors font-numeric whitespace-nowrap"
           >
             <Phone className="w-3 h-3 text-amber-300" />
             <span>
-              {p.officePhoneLabel} {lang === 'bn' ? institutionProfile.officePhoneBn : institutionProfile.phone}
+              {p.officePhoneLabel} {lang === 'bn' ? siteSettings.phoneBn : siteSettings.phone}
             </span>
           </a>
         </div>

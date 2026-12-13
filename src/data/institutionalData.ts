@@ -6,7 +6,9 @@ export const institutionProfile = {
   nameEn: "Talimul Quran Girls' Dakhil Madrasah",
   eiin: '138492',
   madrasahCode: '54210',
-  establishedYear: '2012',
+  establishedYear: '2015',
+  establishedDateBn: '০১/০১/২০১৫',
+  establishedDateEn: '01/01/2015',
   phone: '+880 1700-000000',
   officePhoneBn: '০১৭০০-০০০০০০',
   email: 'info@tqbm-madrasah.edu.bd',
@@ -22,8 +24,8 @@ export const heroSlides = [
     image: './images/campus-hero.jpg',
     titleBn: 'দ্বীনি ও আধুনিক শিক্ষার সমন্বয়ে আদর্শ দাখিল মাদ্রাসা',
     titleEn: 'An Ideal Dakhil Madrasah Uniting Islamic Heritage and Modern Education',
-    subtitleBn: 'তেতৈয়া জলিয়া বাপের পাড়া, খুরুশকুল, কক্সবাজার সদর · স্থাপিত: ২০১২ খ্রিস্টাব্দ',
-    subtitleEn: "Tetoiya Jalia Baper Para, Khurushkul, Cox's Bazar Sadar · Established 2012"
+    subtitleBn: 'তেতৈয়া জলিয়া বাপের পাড়া, খুরুশকুল, কক্সবাজার সদর · স্থাপিত: ০১/০১/২০১৫ খ্রিস্টাব্দ',
+    subtitleEn: "Tetoiya Jalia Baper Para, Khurushkul, Cox's Bazar Sadar · Established 01/01/2015"
   },
   {
     id: 'slide_2',
@@ -80,7 +82,7 @@ export const teachersDirectory: TeacherProfile[] = [
     departmentBn: 'প্রশাসন ও দাখিল তাফসির',
     departmentEn: 'Administration & Tafsir',
     phone: '01711-000001',
-    joinedYear: 2012
+    joinedYear: 2015
   },
   {
     id: 'tch_2',
@@ -93,7 +95,7 @@ export const teachersDirectory: TeacherProfile[] = [
     departmentBn: 'কুরআন মাজীদ ও তাজবীদ',
     departmentEn: 'Quran Majid & Tajweed',
     phone: '01711-000002',
-    joinedYear: 2014
+    joinedYear: 2015
   },
   {
     id: 'tch_3',

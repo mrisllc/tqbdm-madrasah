@@ -13,8 +13,9 @@ import {
   Department,
   Notice,
   DonorProject,
-  Student,
-  ExamMark,
+  StudentResultRecord,
+  ResultPdfSheet,
+  SiteSettings,
   AdmissionApplication,
   AdmissionCircular,
   ContactInquiry
@@ -35,8 +36,9 @@ interface PublicPortalProps {
   departments: Department[];
   notices: Notice[];
   projects: DonorProject[];
-  students: Student[];
-  marks: ExamMark[];
+  results: StudentResultRecord[];
+  resultPdfs: ResultPdfSheet[];
+  siteSettings: SiteSettings;
   circular: AdmissionCircular;
   admissions: AdmissionApplication[];
   onSaveAdmission: (application: AdmissionApplication) => void;
@@ -49,8 +51,9 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
   onSelectSection,
   departments,
   notices,
-  students,
-  marks,
+  results,
+  resultPdfs,
+  siteSettings,
   circular,
   admissions,
   onSaveAdmission,
@@ -171,7 +174,10 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
                 </div>
 
                 <div className="divide-y divide-slate-200">
-                  {notices.slice(0, 6).map((notice) => (
+                  {notices
+                    .filter((n) => !n.portalCategory || n.portalCategory === 'Notice')
+                    .slice(0, 6)
+                    .map((notice) => (
                     <div
                       key={notice.id}
                       className="p-4 hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -249,8 +255,9 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
               section={activeSection}
               departments={departments}
               notices={notices}
-              students={students}
-              marks={marks}
+              results={results}
+              resultPdfs={resultPdfs}
+              siteSettings={siteSettings}
               onSelectNotice={(n) => setSelectedNotice(n)}
               onSaveInquiry={onSaveInquiry}
               onOpenAdmission={() => onSelectSection('admission')}
@@ -261,6 +268,7 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
         <div className="lg:col-span-4">
           <PublicSidebar
             lang={lang}
+            siteSettings={siteSettings}
             onReadLeaderMessage={(role) => setLeaderModalRole(role)}
           />
         </div>
@@ -268,6 +276,7 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
 
       <PublicModals
         lang={lang}
+        siteSettings={siteSettings}
         selectedNotice={selectedNotice}
         onCloseNotice={() => setSelectedNotice(null)}
         leaderModalRole={leaderModalRole}
