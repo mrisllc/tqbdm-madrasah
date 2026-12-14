@@ -33,8 +33,48 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   superFullEn: leadershipMessages.superintendent.fullEn
 };
 
+const LEGACY_CHAIRMAN_NAME_BN = 'আলহাজ্ব মাওলানা নুরুল হুদা';
+const LEGACY_SUPER_NAME_BN = 'মাওলানা রফিকুল ইসলাম';
+
 export const settingsRepo = {
-  getSettings: (): SiteSettings => loadState<SiteSettings>(SETTINGS_KEY, DEFAULT_SITE_SETTINGS),
+  getSettings: (): SiteSettings => {
+    const saved = loadState<SiteSettings>(SETTINGS_KEY, DEFAULT_SITE_SETTINGS);
+    const needsChairmanMigration = saved.chairmanNameBn === LEGACY_CHAIRMAN_NAME_BN;
+    const needsSuperMigration = saved.superNameBn === LEGACY_SUPER_NAME_BN;
+
+    if (needsChairmanMigration || needsSuperMigration) {
+      const migrated: SiteSettings = {
+        ...saved,
+        ...(needsChairmanMigration
+          ? {
+              chairmanNameBn: DEFAULT_SITE_SETTINGS.chairmanNameBn,
+              chairmanNameEn: DEFAULT_SITE_SETTINGS.chairmanNameEn,
+              chairmanTitleBn: DEFAULT_SITE_SETTINGS.chairmanTitleBn,
+              chairmanTitleEn: DEFAULT_SITE_SETTINGS.chairmanTitleEn,
+              chairmanShortBn: DEFAULT_SITE_SETTINGS.chairmanShortBn,
+              chairmanShortEn: DEFAULT_SITE_SETTINGS.chairmanShortEn,
+              chairmanFullBn: DEFAULT_SITE_SETTINGS.chairmanFullBn,
+              chairmanFullEn: DEFAULT_SITE_SETTINGS.chairmanFullEn
+            }
+          : {}),
+        ...(needsSuperMigration
+          ? {
+              superNameBn: DEFAULT_SITE_SETTINGS.superNameBn,
+              superNameEn: DEFAULT_SITE_SETTINGS.superNameEn,
+              superTitleBn: DEFAULT_SITE_SETTINGS.superTitleBn,
+              superTitleEn: DEFAULT_SITE_SETTINGS.superTitleEn,
+              superShortBn: DEFAULT_SITE_SETTINGS.superShortBn,
+              superShortEn: DEFAULT_SITE_SETTINGS.superShortEn,
+              superFullBn: DEFAULT_SITE_SETTINGS.superFullBn,
+              superFullEn: DEFAULT_SITE_SETTINGS.superFullEn
+            }
+          : {})
+      };
+      saveState(SETTINGS_KEY, migrated);
+      return migrated;
+    }
+    return saved;
+  },
   saveSettings: (settings: SiteSettings) => saveState(SETTINGS_KEY, settings),
   resetSettings: (): SiteSettings => {
     saveState(SETTINGS_KEY, DEFAULT_SITE_SETTINGS);

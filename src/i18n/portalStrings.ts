@@ -27,11 +27,11 @@ export const portalStrings = {
     readNoticeAction: 'বিস্তারিত পড়ুন',
 
     // Main Content (70%)
-    historyTitle: 'মাদ্রাসার সংক্ষিপ্ত ইতিহাস ও ঐতিহ্য',
+    historyTitle: 'মাদ্রাসার ইতিহাস ও ঐতিহ্য',
     historyBody1:
-      'তালীমুল কুরআন বালিকা দাখিল মাদ্রাসা ০১/০১/২০১৫ খ্রিস্টাব্দে কক্সবাজার সদর উপজেলার খুরুশকুল ইউনিয়নের তেতৈয়া জলিয়া বাপের পাড়ায় দ্বীনি ও আধুনিক শিক্ষার আলোকবর্তিকা হিসেবে প্রতিষ্ঠিত হয়। নারী শিক্ষার প্রসার এবং পবিত্র কুরআন ও সুন্নাহর আদর্শে আলোকিত প্রজন্ম গড়ে তোলাই আমাদের মূল লক্ষ্য।',
+      '১ জানুয়ারি ২০১৫ সালে কক্সবাজার জেলার সদর উপজেলার খুরুশকুল ইউনিয়নের তেতৈয়া জলিয়া বাপের পাড়ায় প্রতিষ্ঠিত হয় তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা। শিশুদের পবিত্র কুরআন ও ইসলামী শিক্ষায় শিক্ষিত করার পাশাপাশি প্রাথমিক শিক্ষার ভিত্তি সুদৃঢ় করার প্রত্যয় নিয়ে প্রতিষ্ঠানটি কাজ করে যাচ্ছে।',
     historyBody2:
-      'বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ডের পাঠ্যক্রম অনুসরণ করে নূরানি, ইবতেদায়ি ও দাখিল (ষষ্ঠ থেকে দশম শ্রেণি) পর্যায়ে অভিজ্ঞ আলেমা ও স্নাতক শিক্ষকমণ্ডলীর তত্ত্বাবধানে পাঠদান পরিচালিত হয়।',
+      'আমাদের ঐতিহ্যের মূল ভিত্তি হলো পবিত্র কুরআনের শিক্ষা, ইসলামী আদর্শ, নৈতিকতা, শিষ্টাচার ও মানবিকতা। স্থানীয় শিক্ষিত ব্যক্তিবর্গ, অভিভাবক ও শিক্ষকদের সম্মিলিত প্রচেষ্টায় আদর্শ ও নৈতিকতাসম্পন্ন নাগরিক গড়ে তোলাই আমাদের মূল লক্ষ্য।',
     readMoreHistoryBtn: 'বিস্তারিত ইতিহাস ও লক্ষ্য পড়ুন',
 
     // Quick Boxes
@@ -53,7 +53,7 @@ export const portalStrings = {
 
     // Right Sidebar (30%)
     chairmanMessageTitle: 'সভাপতির বাণী',
-    superMessageTitle: 'সুপারিনটেনডেন্টের বাণী',
+    superMessageTitle: 'প্রধান শিক্ষকের বাণী',
     readFullMessageBtn: 'সম্পূর্ণ বাণী পড়ুন',
     govtLinksTitle: 'গুরুত্বপূর্ণ সরকারি লিংক',
     anthemTitle: 'জাতীয় সংগীত',
@@ -113,11 +113,11 @@ export const portalStrings = {
     readNoticeAction: 'Read Details',
 
     // Main Content (70%)
-    historyTitle: 'Brief History & Heritage of the Madrasah',
+    historyTitle: 'History & Heritage of the Madrasah',
     historyBody1:
-      "Talimul Quran Girls' Dakhil Madrasah was established on 01/01/2015 at Tetoiya Jalia Baper Para, Khurushkul, Cox's Bazar Sadar as a dedicated center uniting Quranic scholarship and modern general education for girls.",
+      "Talimul Quran Ibteda'i Noorani Madrasah was established on 1 January 2015 at Tetoiya Jalia Baper Para, Khurushkul Union, Cox's Bazar Sadar Upazila. From inception, it has been dedicated to teaching children the Holy Quran and Islamic studies while strengthening their primary education foundation.",
     historyBody2:
-      'Following the Bangladesh Madrasah Education Board (BMEB) curriculum, qualified Islamic scholars and university graduates guide students across Noorani, Ibteda\'i, and Dakhil (Classes 6–10) levels.',
+      'Our heritage rests upon Quranic knowledge, Islamic ideals, discipline, honesty, and humanity—uniting respected teachers, guardians, and educated community members to nurture upright, compassionate citizens.',
     readMoreHistoryBtn: 'Read Full History & Mission',
 
     // Quick Boxes
@@ -139,7 +139,7 @@ export const portalStrings = {
 
     // Right Sidebar (30%)
     chairmanMessageTitle: "Chairman's Message",
-    superMessageTitle: "Superintendent's Message",
+    superMessageTitle: "Principal's Message",
     readFullMessageBtn: 'Read Full Message',
     govtLinksTitle: 'Important Government Links',
     anthemTitle: 'National Anthem',

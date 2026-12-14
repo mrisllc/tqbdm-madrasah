@@ -5,7 +5,9 @@ import {
   CalendarClock,
   Award,
   FileDown,
-  ArrowRight
+  ArrowRight,
+  ArrowLeft,
+  Home
 } from 'lucide-react';
 import {
   Language,
@@ -115,12 +117,27 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
         />
       </div>
 
-      {activeSection === 'home' && (
+      {activeSection === 'home' ? (
         <HeroSlider
           lang={lang}
           onOpenAdmission={() => onSelectSection('admission')}
           onViewResults={() => onSelectSection('results')}
         />
+      ) : (
+        <div className="flex items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 shadow-xs print:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              onSelectSection('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F5132] dark:text-emerald-400 hover:text-[#D97706] dark:hover:text-amber-300 transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <Home className="w-4 h-4 shrink-0" />
+            <span>{lang === 'bn' ? 'মূল পেজে ফিরে যান (প্রচ্ছদ)' : 'Back to Main Page (Home)'}</span>
+          </button>
+        </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

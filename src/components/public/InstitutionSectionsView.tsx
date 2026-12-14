@@ -85,7 +85,7 @@ export const InstitutionSectionsView: React.FC<InstitutionSectionsViewProps> = (
                     {leader.title}
                   </p>
                 </div>
-                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                   {leader.body}
                 </p>
               </div>

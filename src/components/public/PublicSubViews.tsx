@@ -32,6 +32,7 @@ import { ResultPortalView } from './ResultPortalView';
 import { InstitutionSectionsView } from './InstitutionSectionsView';
 import { AcademicExtraViews } from './AcademicExtraViews';
 import { StudentDirectoryPublicView } from './StudentDirectoryPublicView';
+import { AboutHistoryView } from './AboutHistoryView';
 
 interface PublicSubViewsProps {
   lang: Language;
@@ -113,45 +114,7 @@ export const PublicSubViews: React.FC<PublicSubViewsProps> = ({
   }
 
   if (section === 'about') {
-    return (
-      <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs space-y-6">
-        <div className="border-b border-slate-200 pb-4">
-          <h2 className="text-2xl font-bold text-[#0F5132]">{p.menuAbout}</h2>
-          <p className="text-xs text-slate-500 mt-1">
-            {lang === 'bn' ? siteSettings.madrasahNameBn : siteSettings.madrasahNameEn}
-          </p>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          <div className="space-y-4 text-sm text-slate-700 leading-relaxed">
-            <h3 className="text-lg font-bold text-slate-900">{p.historyTitle}</h3>
-            <p>{p.historyBody1}</p>
-            <p>{p.historyBody2}</p>
-            <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-lg space-y-2 text-xs">
-              <div className="flex justify-between">
-                <span className="text-slate-600">{p.eiinLabel}</span>
-                <span className="font-numeric font-bold text-[#0F5132]">{formatNumber(institutionProfile.eiin, lang)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-600">{p.madrasahCodeLabel}</span>
-                <span className="font-numeric font-bold text-[#0F5132]">{formatNumber(institutionProfile.madrasahCode, lang)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-600">{lang === 'bn' ? 'প্রতিষ্ঠাকাল:' : 'Established:'}</span>
-                <span className="font-numeric font-bold text-[#0F5132]">
-                  {lang === 'bn' ? institutionProfile.establishedDateBn : institutionProfile.establishedDateEn}
-                </span>
-              </div>
-            </div>
-          </div>
-          <img
-            src="./images/campus-hero.jpg"
-            alt={lang === 'bn' ? siteSettings.madrasahNameBn : siteSettings.madrasahNameEn}
-            referrerPolicy="no-referrer"
-            className="w-full h-72 object-cover rounded-xl border border-slate-200"
-          />
-        </div>
-      </div>
-    );
+    return <AboutHistoryView lang={lang} siteSettings={siteSettings} />;
   }
 
   if (section === 'administration') {

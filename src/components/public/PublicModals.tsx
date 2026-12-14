@@ -123,9 +123,17 @@ export const PublicModals: React.FC<PublicModalsProps> = ({
                   </p>
                 </div>
               </div>
-              <p className="text-sm text-slate-700 leading-relaxed">
+              <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
                 {lang === 'bn' ? activeLeader.fullBn : activeLeader.fullEn}
               </p>
+              <div className="pt-3 border-t border-slate-200 text-xs text-slate-600">
+                <p className="font-bold text-slate-900">
+                  {lang === 'bn' ? activeLeader.nameBn : activeLeader.nameEn}
+                </p>
+                <p className="text-[#0F5132] font-semibold">
+                  {lang === 'bn' ? activeLeader.titleBn : activeLeader.titleEn}
+                </p>
+              </div>
             </div>
           </div>
         </div>

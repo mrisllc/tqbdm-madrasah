@@ -47,26 +47,82 @@ export const heroSlides = [
 
 export const leadershipMessages = {
   chairman: {
-    nameBn: 'আলহাজ্ব মাওলানা নুরুল হুদা',
-    nameEn: 'Al-Hajj Maulana Nurul Huda',
-    titleBn: 'সভাপতি, পরিচালনা কমিটি',
-    titleEn: 'Chairman, Managing Committee',
+    nameBn: 'মো. ................................',
+    nameEn: 'Md. ................................',
+    titleBn: 'সভাপতি, তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা',
+    titleEn: "Chairman, Talimul Quran Ibteda'i Noorani Madrasah",
     image: './images/chairman.jpg',
-    shortBn: 'নারী শিক্ষার প্রসার ও দ্বীনি মূল্যবোধের বিকাশে তালীমুল কুরআন বালিকা দাখিল মাদ্রাসা কক্সবাজার সদরে এক আলোকবর্তিকা হিসেবে কাজ করে যাচ্ছে।',
-    shortEn: "Talimul Quran Girls' Dakhil Madrasah serves as a beacon of moral discipline and modern academic excellence in Cox's Bazar Sadar.",
-    fullBn: 'বিসমিল্লাহির রাহমানির রাহিম। সুশিক্ষিত ও নৈতিক মূল্যবোধসম্পন্ন নারী জাতি গঠনে দ্বীনি শিক্ষার পাশাপাশি আধুনিক সাধারণ শিক্ষার বিকল্প নেই। তেতৈয়া জলিয়া বাপের পাড়া, খুরুশকুলে প্রতিষ্ঠিত এই মাদ্রাসাটি দীর্ঘদিন ধরে এলাকার কন্যা সন্তানদের নিরাপদ পরিবেশে ইলমে দ্বীন ও বোর্ড পাঠ্যক্রমের শ্রেষ্ঠ সমন্বয়ে শিক্ষা দিয়ে আসছে। আমি সকল অভিভাবক, শিক্ষক ও শুভাকাঙ্ক্ষীর সার্বিক সহযোগিতা কামনা করি।',
-    fullEn: 'Bismillahir Rahmanir Rahim. Empowering young women with authentic Islamic values alongside strong national curriculum competencies is vital for society. Our madrasah in Khurushkul continues to provide a safe, disciplined, and inspiring educational environment. I extend my gratitude to parents, dedicated educators, and well-wishers.'
+    shortBn:
+      'তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা শিশুদের পবিত্র কুরআন শিক্ষার আলোয় আলোকিত করার পাশাপাশি ইসলামী আদর্শ, নৈতিক শিক্ষা ও প্রয়োজনীয় সাধারণ শিক্ষায় শিক্ষিত করে গড়ে তোলার প্রত্যয়ে কাজ করে যাচ্ছে।',
+    shortEn:
+      "Talimul Quran Ibteda'i Noorani Madrasah is dedicated to illuminating students with the light of the Holy Quran alongside Islamic values, moral character, and essential general education.",
+    fullBn: `বিসমিল্লাহির রাহমানির রাহিম
+
+সকল প্রশংসা মহান আল্লাহ তায়ালার জন্য, যিনি মানবজাতিকে জ্ঞান অর্জনের নির্দেশ দিয়েছেন এবং পবিত্র কুরআনকে হিদায়াতের আলোকবর্তিকা হিসেবে নাজিল করেছেন। দরুদ ও সালাম বর্ষিত হোক মানবতার মুক্তির দূত, বিশ্বনবী হযরত মুহাম্মদ (সা.)-এর প্রতি।
+
+শিক্ষা জাতির মেরুদণ্ড এবং একটি সুন্দর, আদর্শ ও নৈতিকতাসম্পন্ন সমাজ গঠনের প্রধান হাতিয়ার। বিশেষ করে ইসলামী শিক্ষার মাধ্যমে একজন শিক্ষার্থী ধর্মীয় জ্ঞান অর্জনের পাশাপাশি নৈতিকতা, মানবিক মূল্যবোধ, সততা, শৃঙ্খলা ও উত্তম চরিত্র গঠনের শিক্ষা লাভ করে।
+
+এই মহান লক্ষ্যকে সামনে রেখে তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা শিশুদের পবিত্র কুরআন শিক্ষার আলোয় আলোকিত করার পাশাপাশি ইসলামী আদর্শ, নৈতিক শিক্ষা এবং প্রয়োজনীয় সাধারণ শিক্ষায় শিক্ষিত করে গড়ে তোলার প্রত্যয়ে কাজ করে যাচ্ছে।
+
+আমাদের প্রত্যাশা, তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা থেকে শিক্ষার্থীরা শুধু শিক্ষিত নয়, বরং আদর্শ চরিত্রের অধিকারী, ধর্মীয় মূল্যবোধসম্পন্ন, মানবিক ও দেশপ্রেমিক নাগরিক হিসেবে গড়ে উঠবে। এ লক্ষ্য বাস্তবায়নে সম্মানিত শিক্ষকবৃন্দ, অভিভাবক, পরিচালনা পর্ষদ এবং এলাকাবাসীর আন্তরিক সহযোগিতা অত্যন্ত গুরুত্বপূর্ণ।
+
+আমি বিশ্বাস করি, সকলের সম্মিলিত প্রচেষ্টা, দোয়া ও সহযোগিতায় তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা একদিন জ্ঞান, নৈতিকতা ও আদর্শ শিক্ষার একটি সুপরিচিত কেন্দ্র হিসেবে প্রতিষ্ঠিত হবে।
+
+পরিশেষে, মহান আল্লাহ তায়ালার দরবারে প্রার্থনা করি, তিনি যেন তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা-এর এই মহৎ উদ্যোগকে কবুল করেন, প্রতিষ্ঠানের উত্তরোত্তর সমৃদ্ধি দান করেন এবং সংশ্লিষ্ট সকলকে উত্তম প্রতিদান দান করেন। আমিন।`,
+    fullEn: `Bismillahir Rahmanir Rahim
+
+All praise is due to Almighty Allah, who commanded humanity to seek knowledge and revealed the Holy Quran as a guiding light. May peace and blessings be upon the messenger of mercy to humanity, Prophet Muhammad (peace be upon him).
+
+Education is the backbone of a nation and the primary means of building a peaceful, principled, and moral society. Through Islamic education in particular, a student acquires religious knowledge alongside ethics, human values, honesty, discipline, and noble character.
+
+With this great goal in mind, Talimul Quran Ibteda'i Noorani Madrasah is working with firm determination to illuminate children with the light of the Holy Quran while nurturing them in Islamic ideals, moral values, and essential general education.
+
+It is our sincere expectation that students of Talimul Quran Ibteda'i Noorani Madrasah will grow up not only educated, but also as upright, conscientious, compassionate, and patriotic citizens grounded in religious values. The heartfelt cooperation of respected teachers, guardians, the managing committee, and local residents is vital to realizing this vision.
+
+I firmly believe that through everyone's combined efforts, prayers, and support, Talimul Quran Ibteda'i Noorani Madrasah will one day stand as a renowned center of knowledge, morality, and ideal education.
+
+Finally, I pray to Almighty Allah that He accepts this noble endeavor of Talimul Quran Ibteda'i Noorani Madrasah, grants continuous progress and prosperity to the institution, and rewards everyone involved with the best of blessings. Ameen.`
   },
   superintendent: {
-    nameBn: 'মাওলানা রফিকুল ইসলাম',
-    nameEn: 'Maulana Rafiqul Islam',
-    titleBn: 'সুপারিনটেনডেন্ট (অধ্যক্ষ)',
-    titleEn: 'Superintendent (Principal)',
+    nameBn: 'মো. ................................',
+    nameEn: 'Md. ................................',
+    titleBn: 'প্রধান শিক্ষক, তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা',
+    titleEn: "Principal, Talimul Quran Ibteda'i Noorani Madrasah",
     image: './images/superintendent.jpg',
-    shortBn: 'বিশুদ্ধ কুরআন তিলাওয়াত, নিয়মিত হাজিরা এবং শতভাগ বোর্ড পরীক্ষার প্রস্তুতি নিশ্চিত করাই আমাদের প্রধান অঙ্গীকার।',
-    shortEn: 'Ensuring authentic Quranic recitation, daily attendance discipline, and 100% board exam readiness is our foremost commitment.',
-    fullBn: 'আসসালামু আলাইকুম। একজন শিক্ষার্থীর চরিত্র গঠন ও মেধার পূর্ণ বিকাশে শিক্ষক, শিক্ষার্থী ও অভিভাবকের ত্রিপক্ষীয় সমন্বয় অপরিহার্য। আমাদের মাদ্রাসায় ডিজিটাল হাজিরা, নির্ভুল ফলাফল প্রকাশ ও অভিভাবকদের সরাসরি মতামত গ্রহণের আধুনিক ব্যবস্থা চালু রয়েছে। মহান আল্লাহ আমাদের এই দ্বীনি খেদমত কবুল করুন।',
-    fullEn: 'Assalamu Alaikum. Holistic development of every student relies on close collaboration between teachers, students, and guardians. Through digital attendance tracking, transparent examinations, and responsive parent engagement, we strive for excellence in both Deen and Duniya.'
+    shortBn:
+      'তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা শিশুদের শৈশব থেকেই পবিত্র কুরআন ও ইসলামী শিক্ষার পাশাপাশি প্রয়োজনীয় সাধারণ শিক্ষায় শিক্ষিত করে গড়ে তোলার লক্ষ্যে কাজ করে যাচ্ছে।',
+    shortEn:
+      "Talimul Quran Ibteda'i Noorani Madrasah is dedicated to introducing children early to the Holy Quran and Islamic studies alongside essential general education.",
+    fullBn: `বিসমিল্লাহির রাহমানির রাহিম
+
+সকল প্রশংসা মহান আল্লাহ তায়ালার জন্য, যিনি মানুষকে জ্ঞান দান করেছেন এবং পবিত্র কুরআনকে মানবজাতির জন্য হিদায়াতের পথপ্রদর্শক হিসেবে নাজিল করেছেন। অগণিত দরুদ ও সালাম বর্ষিত হোক মহানবী হযরত মুহাম্মদ (সা.)-এর প্রতি।
+
+শিক্ষা মানুষের মৌলিক অধিকার এবং একটি সুন্দর, সুশৃঙ্খল ও সমৃদ্ধ জাতি গঠনের অন্যতম প্রধান ভিত্তি। আর ইসলামী শিক্ষার মূল উদ্দেশ্য হলো শিক্ষার্থীদের মধ্যে ধর্মীয় জ্ঞান, নৈতিকতা, মানবিক মূল্যবোধ ও উত্তম চরিত্রের বিকাশ ঘটানো।
+
+তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা একটি আদর্শ শিক্ষাপ্রতিষ্ঠান হিসেবে শিশুদের শৈশব থেকেই পবিত্র কুরআন ও ইসলামী শিক্ষার সঙ্গে পরিচিত করার পাশাপাশি প্রয়োজনীয় সাধারণ শিক্ষায় শিক্ষিত করে গড়ে তোলার লক্ষ্যে কাজ করে যাচ্ছে।
+
+আমরা বিশ্বাস করি, প্রতিটি শিশুর মধ্যেই রয়েছে অপার সম্ভাবনা। সঠিক শিক্ষা, পরিচর্যা, নিয়মিত অনুশীলন ও নৈতিক দিকনির্দেশনার মাধ্যমে তাদের মেধা ও প্রতিভার যথাযথ বিকাশ ঘটানো সম্ভব। তাই আমাদের শিক্ষাব্যবস্থায় পাঠ্যপুস্তকভিত্তিক শিক্ষার পাশাপাশি শিষ্টাচার, শৃঙ্খলা, সততা, দায়িত্ববোধ ও মানবিক গুণাবলি অর্জনের ওপর বিশেষ গুরুত্ব দেওয়া হয়।
+
+আমাদের লক্ষ্য শুধু শিক্ষার্থীদের পরীক্ষায় ভালো ফলাফল অর্জনে সহায়তা করা নয়; বরং তাদের সুশিক্ষিত, আদর্শবান, নৈতিকতাসম্পন্ন, ধর্মীয় মূল্যবোধে উজ্জীবিত এবং দেশ ও সমাজের কল্যাণে নিবেদিত যোগ্য মানুষ হিসেবে গড়ে তোলা।
+
+এ লক্ষ্য বাস্তবায়নে সম্মানিত অভিভাবকদের সচেতনতা, শিক্ষকদের আন্তরিকতা এবং পরিচালনা পর্ষদের সহযোগিতা অত্যন্ত গুরুত্বপূর্ণ। আমি সকলের সম্মিলিত প্রচেষ্টা ও সহযোগিতা কামনা করছি।
+
+পরিশেষে, মহান আল্লাহ তায়ালার কাছে প্রার্থনা করি, তিনি যেন তালীমুল কোরআন ইবতেদায়ী নূরানী মাদ্রাসা-কে জ্ঞান, নৈতিকতা ও আদর্শ শিক্ষার একটি সফল প্রতিষ্ঠান হিসেবে কবুল করেন এবং আমাদের সকল প্রচেষ্টায় বরকত দান করেন। আমিন।`,
+    fullEn: `Bismillahir Rahmanir Rahim
+
+All praise is due to Almighty Allah, who granted knowledge to humanity and revealed the Holy Quran as a guide to righteousness. Countless peace and blessings be upon Prophet Muhammad (peace be upon him).
+
+Education is a fundamental human right and a primary foundation for building a peaceful, disciplined, and prosperous nation. The core objective of Islamic education is to cultivate religious knowledge, morality, human values, and noble character within students.
+
+As an ideal educational institution, Talimul Quran Ibteda'i Noorani Madrasah works diligently to introduce children early to the Holy Quran and Islamic studies alongside essential general education.
+
+We believe that every child holds boundless potential. Through proper education, care, regular practice, and moral guidance, their talents and intellect can flourish fully. Accordingly, alongside textbook learning, our curriculum emphasizes etiquette, discipline, honesty, responsibility, and human virtues.
+
+Our mission is not merely to help students achieve good examination results, but to nurture them into well-educated, principled, moral, spiritually inspired, and capable individuals dedicated to serving society and the nation.
+
+To fulfill this goal, the awareness of respected parents, the sincerity of our teachers, and the cooperation of the managing committee are essential. I seek everyone's united efforts and support.
+
+Finally, I pray to Almighty Allah that He accepts Talimul Quran Ibteda'i Noorani Madrasah as a successful center of knowledge, ethics, and ideal education, and blesses all of our endeavors. Ameen.`
   }
 };
 
