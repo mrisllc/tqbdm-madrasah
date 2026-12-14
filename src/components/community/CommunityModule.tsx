@@ -23,6 +23,7 @@ export const CommunityModule: React.FC<CommunityModuleProps> = ({ lang, projects
   const [activeTab, setActiveTab] = useState<'ALUMNAE' | 'DONORS' | 'VOLUNTEERS'>('ALUMNAE');
   const [volunteerModal, setVolunteerModal] = useState(false);
   const [volunteerSuccess, setVolunteerSuccess] = useState(false);
+  const [reunionNoticeOpen, setReunionNoticeOpen] = useState(false);
 
   // Volunteer state
   const [vName, setVName] = useState('');
@@ -92,22 +93,29 @@ export const CommunityModule: React.FC<CommunityModuleProps> = ({ lang, projects
       </div>
 
       {/* Reunion Announcement Banner */}
-      <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Calendar className="w-5 h-5 text-emerald-700 shrink-0" />
-          <div>
-            <h4 className="text-xs sm:text-sm font-bold text-emerald-950">{t.reunionNotice}</h4>
-            <p className="text-xs text-emerald-800">
-              {lang === 'bn' ? 'তারিখ: ১৫ নভেম্বর ২০২৬ · মাদ্রাসা প্রাঙ্গণ' : 'Date: November 15, 2026 · Madrasah Campus'}
-            </p>
+      <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <Calendar className="w-5 h-5 text-emerald-700 shrink-0" />
+            <div className="min-w-0">
+              <h4 className="text-xs sm:text-sm font-bold text-emerald-950">{t.reunionNotice}</h4>
+              <p className="text-xs text-emerald-800">
+                {lang === 'bn' ? 'তারিখ: ১৫ নভেম্বর ২০২৬ · মাদ্রাসা প্রাঙ্গণ' : 'Date: November 15, 2026 · Madrasah Campus'}
+              </p>
+            </div>
           </div>
+          <button
+            onClick={() => setReunionNoticeOpen((prev) => !prev)}
+            className="px-3 py-1.5 text-xs font-semibold text-emerald-900 bg-white hover:bg-emerald-100 rounded-lg border border-emerald-300 shadow-xs cursor-pointer shrink-0"
+          >
+            {lang === 'bn' ? 'নিবন্ধন তথ্য' : 'Details'}
+          </button>
         </div>
-        <button
-          onClick={() => alert(lang === 'bn' ? 'পুনর্মিলনী নিবন্ধন শুরু হবে খুব শীঘ্রই!' : 'Reunion registration opening soon!')}
-          className="px-3 py-1.5 text-xs font-semibold text-emerald-900 bg-white hover:bg-emerald-100 rounded-lg border border-emerald-300 shadow-xs cursor-pointer"
-        >
-          {lang === 'bn' ? 'নিবন্ধন তথ্য' : 'Details'}
-        </button>
+        {reunionNoticeOpen && (
+          <p className="text-xs text-emerald-900 bg-white/80 border border-emerald-200 rounded-lg px-3 py-2">
+            {lang === 'bn' ? 'পুনর্মিলনী নিবন্ধন শুরু হবে খুব শীঘ্রই!' : 'Reunion registration opening soon!'}
+          </p>
+        )}
       </div>
 
       {/* Tabs */}
@@ -188,15 +196,15 @@ export const CommunityModule: React.FC<CommunityModuleProps> = ({ lang, projects
       {/* Volunteer Modal */}
       {volunteerModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden" role="dialog">
-            <div className="flex items-center justify-between px-6 py-4 bg-emerald-900 text-white">
+          <div className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
+            <div className="flex items-center justify-between px-6 py-4 bg-emerald-900 text-white shrink-0">
               <h3 className="text-base font-semibold">{t.registerVolunteerBtn}</h3>
               <button onClick={() => setVolunteerModal(false)} className="p-1 text-emerald-200 hover:text-white rounded">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6">
+            <div className="p-5 sm:p-6 overflow-y-auto">
               {volunteerSuccess ? (
                 <div className="text-center py-6 space-y-2">
                   <CheckCircle className="w-10 h-10 text-emerald-600 mx-auto" />

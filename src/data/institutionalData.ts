@@ -252,22 +252,22 @@ export const emergencyHotlines = [
     id: 'hot_1',
     codeBn: '৯৯৯',
     codeEn: '999',
-    labelBn: 'জাতীয় জরুরি সেবা',
-    labelEn: 'National Emergency Service'
+    labelBn: 'জাতীয় জরুরি সেবা (পুলিশ/ফায়ার/অ্যাম্বুলেন্স)',
+    labelEn: 'National Emergency (Police/Fire/Ambulance)'
   },
   {
     id: 'hot_2',
     codeBn: '৩৩৩',
     codeEn: '333',
-    labelBn: 'সরকারি তথ্য ও সেবা',
-    labelEn: 'Government Info & Services'
+    labelBn: 'সরকারি তথ্য ও নাগরিক সেবা',
+    labelEn: 'Government Info & Citizen Services'
   },
   {
     id: 'hot_3',
     codeBn: '১০৯',
     codeEn: '109',
     labelBn: 'নারী ও শিশু নির্যাতন প্রতিরোধ',
-    labelEn: 'Women & Child Helpline'
+    labelEn: 'Women & Child Abuse Prevention'
   },
   {
     id: 'hot_4',
@@ -275,6 +275,105 @@ export const emergencyHotlines = [
     codeEn: '1098',
     labelBn: 'চাইল্ড হেল্পলাইন বাংলাদেশ',
     labelEn: 'Child Helpline Bangladesh'
+  },
+  {
+    id: 'hot_5',
+    codeBn: '১৬২৬৩',
+    codeEn: '16263',
+    labelBn: 'স্বাস্থ্য বাতায়ন (২৪/৭ চিকিৎসা পরামর্শ)',
+    labelEn: 'Shasthyo Batayon (24/7 Health Advice)'
+  },
+  {
+    id: 'hot_6',
+    codeBn: '১৬১৬৩',
+    codeEn: '16163',
+    labelBn: 'ফায়ার সার্ভিস ও সিভিল ডিফেন্স',
+    labelEn: 'Fire Service & Civil Defence'
+  },
+  {
+    id: 'hot_7',
+    codeBn: '১০৯০',
+    codeEn: '1090',
+    labelBn: 'দুর্যোগের আগাম সতর্কবার্তা (আবহাওয়া)',
+    labelEn: 'Disaster & Cyclone Early Warning'
+  },
+  {
+    id: 'hot_8',
+    codeBn: '১০৬',
+    codeEn: '106',
+    labelBn: 'দুর্নীতি দমন কমিশন (দুদক)',
+    labelEn: 'Anti-Corruption Commission (ACC)'
+  },
+  {
+    id: 'hot_9',
+    codeBn: '১০৫',
+    codeEn: '105',
+    labelBn: 'জাতীয় পরিচয়পত্র (NID) তথ্য সেবা',
+    labelEn: 'National ID (NID) Helpline'
+  },
+  {
+    id: 'hot_10',
+    codeBn: '১৬৪৩০',
+    codeEn: '16430',
+    labelBn: 'জাতীয় আইনগত সহায়তা সেবা',
+    labelEn: 'National Legal Aid Helpline'
+  }
+];
+
+export const emergencyPortalLinks = [
+  {
+    id: 'epl_1',
+    labelBn: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন',
+    labelEn: 'Bangladesh National Portal',
+    url: 'https://bangladesh.gov.bd'
+  },
+  {
+    id: 'epl_2',
+    labelBn: 'কক্সবাজার জেলা পোর্টাল',
+    labelEn: "Cox's Bazar District Portal",
+    url: 'https://coxsbazar.gov.bd'
+  },
+  {
+    id: 'epl_sadar_parishad',
+    labelBn: 'কক্সবাজার সদর উপজেলা পরিষদ',
+    labelEn: "Cox's Bazar Sadar Upazila Parishad",
+    url: 'https://sadar.coxsbazar.gov.bd'
+  },
+  {
+    id: 'epl_zila_parishad',
+    labelBn: 'কক্সবাজার জেলা পরিষদ',
+    labelEn: "Cox's Bazar District Parishad",
+    url: 'https://jelaporishod.coxsbazar.gov.bd'
+  },
+  {
+    id: 'epl_khurushkul',
+    labelBn: 'খুরুশকুল ইউনিয়ন পরিষদ',
+    labelEn: 'Khurushkul Union Parishad',
+    url: 'https://khurushkulup.smartunionbd.com'
+  },
+  {
+    id: 'epl_3',
+    labelBn: 'অনলাইন জন্ম ও মৃত্যু নিবন্ধন (BDRIS)',
+    labelEn: 'Birth & Death Registration (BDRIS)',
+    url: 'https://bdris.gov.bd'
+  },
+  {
+    id: 'epl_4',
+    labelBn: 'প্রধানমন্ত্রীর শিক্ষা সহায়তা ট্রাস্ট (উপবৃত্তি)',
+    labelEn: 'Education Assistance Trust (Stipends)',
+    url: 'https://pmeat.gov.bd'
+  },
+  {
+    id: 'epl_5',
+    labelBn: 'শিক্ষক বাতায়ন',
+    labelEn: 'Teachers Portal (Shikkhok Batayon)',
+    url: 'https://teachers.gov.bd'
+  },
+  {
+    id: 'epl_6',
+    labelBn: 'মাইগভ (MyGov) নাগরিক সেবা',
+    labelEn: 'MyGov Citizen Services',
+    url: 'https://mygov.bd'
   }
 ];
 

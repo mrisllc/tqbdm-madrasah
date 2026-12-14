@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ExternalLink, PhoneCall, Volume2, Square, User, BookOpen } from 'lucide-react';
+import { Volume2, Square, User, BookOpen } from 'lucide-react';
 import { Language, SiteSettings } from '../../types';
-import { govtLinks, emergencyHotlines } from '../../data/institutionalData';
 import { getPortalStrings } from '../../i18n/portalStrings';
 
 interface PublicSidebarProps {
@@ -192,29 +191,7 @@ export const PublicSidebar: React.FC<PublicSidebarProps> = ({
         </div>
       </div>
 
-      {/* 3. Important Government Links */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-        <div className="bg-[#0F5132] text-white px-4 py-2.5 text-sm font-bold">
-          {p.govtLinksTitle}
-        </div>
-        <ul className="divide-y divide-slate-100">
-          {govtLinks.map((link) => (
-            <li key={link.id}>
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between px-4 py-3 text-xs font-medium text-slate-700 hover:bg-emerald-50/70 hover:text-[#0F5132] transition-colors"
-              >
-                <span>{lang === 'bn' ? link.titleBn : link.titleEn}</span>
-                <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* 4. National Anthem & Emergency Hotlines */}
+      {/* 3. National Anthem */}
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
         <div className="bg-[#14532D] text-white px-4 py-2.5 text-sm font-bold">
           {p.anthemTitle}
@@ -255,29 +232,6 @@ export const PublicSidebar: React.FC<PublicSidebarProps> = ({
               )}
             </div>
           )}
-        </div>
-
-        {/* Hotlines */}
-        <div className="border-t border-slate-200 px-4 py-3 bg-slate-50/70">
-          <h4 className="text-xs font-bold text-[#0F5132] mb-2.5 flex items-center gap-1.5">
-            <PhoneCall className="w-3.5 h-3.5 text-[#D97706]" />
-            <span>{p.hotlinesTitle}</span>
-          </h4>
-          <div className="grid grid-cols-2 gap-2">
-            {emergencyHotlines.map((hot) => (
-              <div
-                key={hot.id}
-                className="p-2.5 bg-white border border-slate-200 rounded-lg flex flex-col"
-              >
-                <span className="text-base font-bold font-numeric text-[#0F5132]">
-                  {lang === 'bn' ? hot.codeBn : hot.codeEn}
-                </span>
-                <span className="text-[11px] text-slate-600 leading-tight mt-0.5">
-                  {lang === 'bn' ? hot.labelBn : hot.labelEn}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </aside>

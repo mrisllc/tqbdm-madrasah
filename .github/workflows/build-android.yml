@@ -9,6 +9,13 @@ on:
       - 'v*'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   android-build:
     runs-on: ubuntu-latest
@@ -24,6 +31,7 @@ jobs:
       - name: Install web dependencies & sync Android assets
         run: |
           npm install --legacy-peer-deps --no-audit --no-fund
+          npm run lint
           npm run build
           npm run sync:android
 

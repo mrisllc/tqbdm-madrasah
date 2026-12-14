@@ -65,7 +65,7 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({ lang, studen
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleMarkAllPresent}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg transition-colors cursor-pointer"
@@ -120,7 +120,7 @@ export const AttendanceModule: React.FC<AttendanceModuleProps> = ({ lang, studen
         </div>
 
         {/* Live Attendance Counter */}
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div className="p-3 bg-white border border-slate-200 rounded-xl text-center">
             <span className="text-[11px] text-slate-500 block">{t.presentCount}</span>
             <span className="text-lg font-bold font-mono text-emerald-700 tabular-nums">

@@ -1,6 +1,7 @@
 package org.tqbm.madrasah;
 
 import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -65,8 +66,12 @@ public class MainActivity extends AppCompatActivity {
                 if (LOCAL_APP_HOST.equals(uri.getHost())) {
                     return false;
                 }
-                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-                startActivity(intent);
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                    startActivity(intent);
+                } catch (ActivityNotFoundException ignored) {
+                    // No external handler available for this URI scheme
+                }
                 return true;
             }
         });

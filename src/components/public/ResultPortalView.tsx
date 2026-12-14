@@ -186,7 +186,7 @@ export const ResultPortalView: React.FC<ResultPortalViewProps> = ({
             </div>
 
             {/* Summary Metrics */}
-            <div className="grid grid-cols-3 gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-lg text-xs">
               <div>
                 <span className="text-slate-500 block">{m.totalMarksLabel}</span>
                 <span className="text-base font-numeric font-bold text-slate-900">
@@ -253,7 +253,7 @@ export const ResultPortalView: React.FC<ResultPortalViewProps> = ({
               </table>
             </div>
 
-            <div className="pt-4 flex justify-between items-end text-xs text-slate-600">
+            <div className="pt-4 flex flex-wrap justify-between items-end gap-4 text-xs text-slate-600">
               <span>{lang === 'bn' ? siteSettings.addressBn : siteSettings.addressEn}</span>
               <div className="text-center">
                 <div className="w-32 border-b border-slate-400 mb-1" />

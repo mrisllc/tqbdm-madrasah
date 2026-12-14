@@ -336,15 +336,15 @@ export const AdminConsole: React.FC<AdminConsoleProps> = ({
       {/* New Meeting Modal */}
       {newMeetingModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden" role="dialog">
-            <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
+          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
+            <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white shrink-0">
               <h3 className="text-base font-semibold">{t.newMeetingBtn}</h3>
               <button onClick={() => setNewMeetingModal(false)} className="p-1 text-slate-400 hover:text-white rounded">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleAddMeeting} className="p-6 space-y-4">
+            <form onSubmit={handleAddMeeting} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
               <div>
                 <label className="block text-xs font-medium text-slate-700 mb-1">
                   {lang === 'bn' ? 'সভার শিরোনাম *' : 'Meeting Title *'}

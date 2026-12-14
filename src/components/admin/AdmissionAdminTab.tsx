@@ -266,9 +266,9 @@ export const AdmissionAdminTab: React.FC<AdmissionAdminTabProps> = ({
                       value={remarks}
                       onChange={(e) => setRemarksMap({ ...remarksMap, [app.id]: e.target.value })}
                       placeholder={lang === 'bn' ? 'অফিস মন্তব্য লিখুন...' : 'Admin remarks...'}
-                      className="px-3 py-1.5 text-xs border border-slate-300 rounded-lg min-w-[190px]"
+                      className="w-full sm:w-auto sm:min-w-[190px] px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
                     />
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => onUpdateStatus(app.id, 'Approved', remarks)}

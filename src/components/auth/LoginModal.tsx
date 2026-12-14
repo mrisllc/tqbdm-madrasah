@@ -56,8 +56,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-      <div className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden" role="dialog">
-        <div className="flex items-center justify-between px-6 py-4 bg-[#0F5132] text-white">
+      <div className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
+        <div className="flex items-center justify-between px-6 py-4 bg-[#0F5132] text-white shrink-0">
           <div className="flex items-center gap-2">
             <Lock className="w-4 h-4 text-amber-300" />
             <h3 className="text-sm font-bold">{p.loginTitle}</h3>
@@ -67,7 +67,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-5 sm:p-6 space-y-5 overflow-y-auto">
           <p className="text-xs text-slate-600 leading-relaxed">{p.loginSubtitle}</p>
 
           {errorMsg && (
@@ -113,7 +113,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           {/* Verified Role Accounts */}
           <div className="pt-3 border-t border-slate-200 space-y-2">
             <span className="text-[11px] font-semibold text-slate-500 block">{p.quickDemoAccounts}</span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {DEMO_ACCOUNTS.map((acc) => (
                 <button
                   key={acc.userId}

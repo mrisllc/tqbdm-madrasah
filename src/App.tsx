@@ -50,9 +50,11 @@ import { GuardianPortal } from './components/guardian/GuardianPortal';
 import { AdminConsole } from './components/admin/AdminConsole';
 import { CommunityModule } from './components/community/CommunityModule';
 import { useOnlineStatus } from './hooks/usePWAInstall';
+import { useThemeMode } from './hooks/useThemeMode';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('bn');
+  const { theme, toggleTheme } = useThemeMode();
   const isOnline = useOnlineStatus();
   const [activePublicSection, setActivePublicSection] = useState<PublicSection>('home');
   const [isManagementView, setIsManagementView] = useState(false);
@@ -318,24 +320,7 @@ export default function App() {
       : grievances;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col selection:bg-emerald-200">
-      <TopUtilityBar
-        lang={lang}
-        setLang={setLang}
-        siteSettings={siteSettings}
-        session={session}
-        isManagementView={isManagementView}
-        onToggleManagementView={() => setIsManagementView((prev) => !prev)}
-        onOpenLogin={() => setLoginModalOpen(true)}
-        onLogout={handleLogout}
-        onOpenAdmission={() => {
-          setIsManagementView(false);
-          setActivePublicSection('admission');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onOpenToolsModal={() => setToolsModalOpen(true)}
-      />
-
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col selection:bg-emerald-200 overflow-x-clip">
       <Header
         lang={lang}
         siteSettings={siteSettings}
@@ -348,6 +333,27 @@ export default function App() {
         activeAdminTab={activeAdminTab}
         onSelectAdminTab={(tab) => setActiveAdminTab(tab)}
         session={session}
+        onOpenLogin={() => setLoginModalOpen(true)}
+        onOpenToolsModal={() => setToolsModalOpen(true)}
+        onOpenManagementView={() => setIsManagementView(true)}
+      />
+
+      <TopUtilityBar
+        lang={lang}
+        setLang={setLang}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        siteSettings={siteSettings}
+        session={session}
+        isManagementView={isManagementView}
+        onToggleManagementView={() => setIsManagementView((prev) => !prev)}
+        onOpenLogin={() => setLoginModalOpen(true)}
+        onLogout={handleLogout}
+        onOpenAdmission={() => {
+          setIsManagementView(false);
+          setActivePublicSection('admission');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -361,6 +367,7 @@ export default function App() {
             projects={mockDonorProjects}
             results={results}
             resultPdfs={resultPdfs}
+            students={students}
             siteSettings={siteSettings}
             circular={admissionCircular}
             admissions={admissions}

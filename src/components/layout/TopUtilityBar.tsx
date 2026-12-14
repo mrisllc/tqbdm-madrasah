@@ -1,13 +1,15 @@
 import React from 'react';
-import { Phone, Lock, FilePlus2, Globe, LogOut, LayoutDashboard } from 'lucide-react';
-import { Language, AuthSession, SiteSettings } from '../../types';
+import { Phone, Lock, FilePlus2, Globe, LogOut, LayoutDashboard, Sun, Moon } from 'lucide-react';
+import { Language, ThemeMode, AuthSession, SiteSettings } from '../../types';
 import { institutionProfile } from '../../data/institutionalData';
 import { getPortalStrings } from '../../i18n/portalStrings';
-import { formatNumber, translations } from '../../i18n/translations';
+import { formatNumber } from '../../i18n/translations';
 
 interface TopUtilityBarProps {
   lang: Language;
   setLang: (lang: Language) => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
   siteSettings: SiteSettings;
   session: AuthSession | null;
   isManagementView: boolean;
@@ -15,29 +17,28 @@ interface TopUtilityBarProps {
   onOpenLogin: () => void;
   onLogout: () => void;
   onOpenAdmission: () => void;
-  onOpenToolsModal: () => void;
 }
 
 export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   lang,
   setLang,
+  theme,
+  onToggleTheme,
   siteSettings,
   session,
   isManagementView,
   onToggleManagementView,
   onOpenLogin,
   onLogout,
-  onOpenAdmission,
-  onOpenToolsModal
+  onOpenAdmission
 }) => {
   const p = getPortalStrings(lang);
-  const t = translations[lang];
 
   return (
-    <div className="bg-[#0F5132] text-emerald-50 border-b border-emerald-900/60 text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div className="bg-[#0F5132] text-emerald-50 border-t border-emerald-950/60 border-b border-emerald-900/60 text-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         {/* Left: EIIN, Madrasah Code, Office Mobile */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] sm:text-xs font-medium">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-medium min-w-0">
           <span className="font-numeric whitespace-nowrap">
             <strong className="text-amber-300 font-semibold">{p.eiinLabel}</strong>{' '}
             {formatNumber(institutionProfile.eiin, lang)}
@@ -59,15 +60,36 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           </a>
         </div>
 
-        {/* Right: Language Toggle, Tools, Admin Login / Session, Online Apply */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Right: Theme Toggle, Language Toggle, Admin Login / Session, Online Apply */}
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
           <button
-            onClick={onOpenToolsModal}
-            title={t.toolsModalTitle}
-            className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium bg-emerald-900/70 hover:bg-emerald-800 text-emerald-100 rounded border border-emerald-700/60 transition-colors cursor-pointer whitespace-nowrap"
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={
+              lang === 'bn'
+                ? theme === 'dark'
+                  ? 'লাইট থিম চালু করুন'
+                  : 'ডার্ক থিম চালু করুন'
+                : theme === 'dark'
+                ? 'Switch to Light Theme'
+                : 'Switch to Dark Theme'
+            }
+            className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold bg-emerald-900/70 hover:bg-emerald-800 text-white rounded border border-emerald-700/60 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span role="img" aria-label="Install App">🧰</span>
-            <span className="hidden sm:inline">{lang === 'bn' ? 'অ্যাপ ইনস্টল' : 'Install App'}</span>
+            {theme === 'dark' ? (
+              <Sun className="w-3 h-3 text-amber-300" />
+            ) : (
+              <Moon className="w-3 h-3 text-amber-300" />
+            )}
+            <span>
+              {lang === 'bn'
+                ? theme === 'dark'
+                  ? 'লাইট'
+                  : 'ডার্ক'
+                : theme === 'dark'
+                ? 'Light'
+                : 'Dark'}
+            </span>
           </button>
 
           <button

@@ -82,7 +82,7 @@ export const ExamMarksModule: React.FC<ExamMarksModuleProps> = ({
         </div>
         <div className="divide-y divide-slate-100">
           {publishedResults.slice(0, 8).map((res) => (
-            <div key={res.id} className="px-4 py-3 flex items-center justify-between gap-3 text-xs">
+            <div key={res.id} className="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div>
                 <span className="font-bold text-slate-900">{res.studentName}</span>
                 <span className="text-slate-400 mx-2">·</span>
@@ -138,7 +138,7 @@ export const ExamMarksModule: React.FC<ExamMarksModuleProps> = ({
 
       {/* Marks Spreadsheet Table */}
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-        <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+        <div className="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <div className="text-xs">
             <span className="font-semibold text-slate-900">
               {lang === 'bn' ? currentStudent.fullNameBn : currentStudent.fullNameEn}
@@ -220,9 +220,9 @@ export const ExamMarksModule: React.FC<ExamMarksModuleProps> = ({
       {/* Printable Report Card Modal */}
       {reportCardOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-2xl bg-white rounded-xl shadow-2xl border border-slate-300 overflow-hidden" role="dialog">
+          <div className="w-full max-w-2xl bg-white rounded-xl shadow-2xl border border-slate-300 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
             {/* Modal Actions */}
-            <div className="flex items-center justify-between px-6 py-3 bg-slate-900 text-white print:hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-6 py-3 bg-slate-900 text-white shrink-0 print:hidden">
               <h3 className="text-sm font-semibold">{t.reportCardTitle}</h3>
               <div className="flex items-center gap-2">
                 <button
@@ -242,7 +242,7 @@ export const ExamMarksModule: React.FC<ExamMarksModuleProps> = ({
             </div>
 
             {/* Printable Transcript Area */}
-            <div className="p-8 space-y-6 bg-white text-slate-900 font-sans print:p-0">
+            <div className="p-5 sm:p-8 space-y-6 bg-white text-slate-900 font-sans overflow-y-auto print:p-0">
               {/* Madrasah Header */}
               <div className="text-center space-y-1 border-b-2 border-slate-900 pb-4">
                 <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
@@ -279,33 +279,35 @@ export const ExamMarksModule: React.FC<ExamMarksModuleProps> = ({
               </div>
 
               {/* Marks breakdown */}
-              <table className="w-full text-left text-xs border border-slate-300">
-                <thead className="bg-slate-100 border-b border-slate-300 font-semibold text-slate-800">
-                  <tr>
-                    <th className="p-2 border-r border-slate-300">{t.subjectCol}</th>
-                    <th className="p-2 border-r border-slate-300 text-center">{t.totalMarksCol}</th>
-                    <th className="p-2 border-r border-slate-300 text-center">{t.obtainedMarksCol}</th>
-                    <th className="p-2 border-r border-slate-300 text-center">{t.gradeCol}</th>
-                    <th className="p-2 text-center">{t.gpaCol}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {studentMarks.map((m) => (
-                    <tr key={m.id}>
-                      <td className="p-2 border-r border-slate-300 font-medium">
-                        {lang === 'bn' ? m.subjectNameBn : m.subjectNameEn}
-                      </td>
-                      <td className="p-2 border-r border-slate-300 text-center font-mono">{formatNumber(m.totalMarks, lang)}</td>
-                      <td className="p-2 border-r border-slate-300 text-center font-mono font-bold">{formatNumber(m.marksObtained, lang)}</td>
-                      <td className="p-2 border-r border-slate-300 text-center font-mono">{m.grade}</td>
-                      <td className="p-2 text-center font-mono font-bold">{formatNumber(m.gpa.toFixed(1), lang)}</td>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border border-slate-300">
+                  <thead className="bg-slate-100 border-b border-slate-300 font-semibold text-slate-800">
+                    <tr>
+                      <th className="p-2 border-r border-slate-300">{t.subjectCol}</th>
+                      <th className="p-2 border-r border-slate-300 text-center">{t.totalMarksCol}</th>
+                      <th className="p-2 border-r border-slate-300 text-center">{t.obtainedMarksCol}</th>
+                      <th className="p-2 border-r border-slate-300 text-center">{t.gradeCol}</th>
+                      <th className="p-2 text-center">{t.gpaCol}</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {studentMarks.map((m) => (
+                      <tr key={m.id}>
+                        <td className="p-2 border-r border-slate-300 font-medium">
+                          {lang === 'bn' ? m.subjectNameBn : m.subjectNameEn}
+                        </td>
+                        <td className="p-2 border-r border-slate-300 text-center font-mono">{formatNumber(m.totalMarks, lang)}</td>
+                        <td className="p-2 border-r border-slate-300 text-center font-mono font-bold">{formatNumber(m.marksObtained, lang)}</td>
+                        <td className="p-2 border-r border-slate-300 text-center font-mono">{m.grade}</td>
+                        <td className="p-2 text-center font-mono font-bold">{formatNumber(m.gpa.toFixed(1), lang)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
               {/* Summary and Signatures */}
-              <div className="pt-6 flex justify-between items-end text-xs">
+              <div className="pt-6 flex flex-wrap justify-between items-end gap-4 text-xs">
                 <div>
                   <p className="text-slate-500">{lang === 'bn' ? 'ফলাফল মন্তব্য:' : 'Result Assessment:'}</p>
                   <p className="font-bold text-emerald-800 text-sm">

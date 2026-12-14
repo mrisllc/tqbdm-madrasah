@@ -17,7 +17,8 @@ import {
   StudentResultRecord,
   ResultPdfSheet,
   SiteSettings,
-  ContactInquiry
+  ContactInquiry,
+  Student
 } from '../../types';
 import {
   institutionProfile,
@@ -28,6 +29,9 @@ import { getPortalStrings } from '../../i18n/portalStrings';
 import { formatNumber } from '../../i18n/translations';
 import { AcademicPortalView } from './AcademicPortalView';
 import { ResultPortalView } from './ResultPortalView';
+import { InstitutionSectionsView } from './InstitutionSectionsView';
+import { AcademicExtraViews } from './AcademicExtraViews';
+import { StudentDirectoryPublicView } from './StudentDirectoryPublicView';
 
 interface PublicSubViewsProps {
   lang: Language;
@@ -36,6 +40,7 @@ interface PublicSubViewsProps {
   notices: Notice[];
   results: StudentResultRecord[];
   resultPdfs: ResultPdfSheet[];
+  students: Student[];
   siteSettings: SiteSettings;
   onSelectNotice: (notice: Notice) => void;
   onSaveInquiry: (inquiry: ContactInquiry) => void;
@@ -49,6 +54,7 @@ export const PublicSubViews: React.FC<PublicSubViewsProps> = ({
   notices,
   results,
   resultPdfs,
+  students,
   siteSettings,
   onSelectNotice,
   onSaveInquiry,
@@ -61,6 +67,50 @@ export const PublicSubViews: React.FC<PublicSubViewsProps> = ({
   const [contactPhone, setContactPhone] = useState('');
   const [contactMsg, setContactMsg] = useState('');
   const [inquirySent, setInquirySent] = useState(false);
+
+  if (
+    section === 'directors_messages' ||
+    section === 'code_of_conduct' ||
+    section === 'branches' ||
+    section === 'residential' ||
+    section === 'boys_branch'
+  ) {
+    return (
+      <InstitutionSectionsView
+        lang={lang}
+        section={section}
+        siteSettings={siteSettings}
+        onOpenAdmission={onOpenAdmission}
+      />
+    );
+  }
+
+  if (
+    section === 'daily_diary' ||
+    section === 'academic_calendar' ||
+    section === 'exam_schedule' ||
+    section === 'admit_card' ||
+    section === 'certificates'
+  ) {
+    return (
+      <AcademicExtraViews
+        lang={lang}
+        section={section}
+        notices={notices}
+        students={students}
+        siteSettings={siteSettings}
+        onSelectNotice={onSelectNotice}
+      />
+    );
+  }
+
+  if (
+    section === 'student_info' ||
+    section === 'student_attendance' ||
+    section === 'staff_attendance'
+  ) {
+    return <StudentDirectoryPublicView lang={lang} section={section} students={students} />;
+  }
 
   if (section === 'about') {
     return (

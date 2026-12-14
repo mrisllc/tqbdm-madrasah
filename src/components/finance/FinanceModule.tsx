@@ -108,7 +108,7 @@ export const FinanceModule: React.FC<FinanceModuleProps> = ({
       )}
 
       {/* 4 Quantitative Metric Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="p-5 bg-white border border-slate-200 rounded-xl shadow-xs">
           <span className="text-xs text-slate-500 font-medium block">{t.totalIncome}</span>
           <span className="text-xl sm:text-2xl font-bold font-mono text-emerald-700 tabular-nums block mt-1">
@@ -314,15 +314,15 @@ export const FinanceModule: React.FC<FinanceModuleProps> = ({
       {/* Collect Payment Modal */}
       {collectModalOpen && selectedInvoice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden" role="dialog">
-            <div className="flex items-center justify-between px-6 py-4 bg-emerald-900 text-white">
+          <div className="w-full max-w-md bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
+            <div className="flex items-center justify-between px-6 py-4 bg-emerald-900 text-white shrink-0">
               <h3 className="text-base font-semibold">{t.collectFeeBtn}</h3>
               <button onClick={() => setCollectModalOpen(false)} className="p-1 text-emerald-200 hover:text-white rounded">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCollectSubmit} className="p-6 space-y-4">
+            <form onSubmit={handleCollectSubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs space-y-1">
                 <div className="flex justify-between">
                   <span className="text-slate-500">{t.nameCol}:</span>
@@ -400,8 +400,8 @@ export const FinanceModule: React.FC<FinanceModuleProps> = ({
       {/* Official Receipt Modal */}
       {viewReceipt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-300 overflow-hidden" role="dialog">
-            <div className="flex items-center justify-between px-6 py-3 bg-slate-900 text-white print:hidden">
+          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-300 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-6 py-3 bg-slate-900 text-white shrink-0 print:hidden">
               <h3 className="text-sm font-semibold">{t.receiptModalTitle}</h3>
               <div className="flex items-center gap-2">
                 <button
@@ -417,7 +417,7 @@ export const FinanceModule: React.FC<FinanceModuleProps> = ({
               </div>
             </div>
 
-            <div className="p-6 space-y-4 bg-white text-slate-900 print:p-0">
+            <div className="p-5 sm:p-6 space-y-4 bg-white text-slate-900 overflow-y-auto print:p-0">
               <div className="text-center border-b border-slate-200 pb-3">
                 <h2 className="text-lg font-bold text-slate-900">
                   {lang === 'bn' ? 'তালীমুল কুরআন বালিকা মাদ্রাসা' : "Talimul Quran Girls' Madrasa"}
@@ -452,7 +452,7 @@ export const FinanceModule: React.FC<FinanceModuleProps> = ({
                 </div>
               </div>
 
-              <div className="pt-4 flex justify-between text-[11px] text-slate-500">
+              <div className="pt-4 flex flex-wrap justify-between gap-3 text-[11px] text-slate-500">
                 <div>
                   <p>{t.collectedBy}</p>
                   <p className="font-semibold text-slate-700">{viewReceipt.collectedBy}</p>

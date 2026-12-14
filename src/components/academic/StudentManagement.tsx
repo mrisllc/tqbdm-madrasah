@@ -223,8 +223,8 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({
       {/* New Student Registration Modal */}
       {newStudentModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden" role="dialog">
-            <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
+          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
+            <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white shrink-0">
               <h3 className="text-base font-semibold text-white">{t.addNewStudentBtn}</h3>
               <button
                 onClick={() => setNewStudentModalOpen(false)}
@@ -234,7 +234,7 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({
               </button>
             </div>
 
-            <form onSubmit={handleCreateStudent} className="p-6 space-y-4">
+            <form onSubmit={handleCreateStudent} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
@@ -264,7 +264,7 @@ export const StudentManagement: React.FC<StudentManagementProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">{t.targetDept}</label>
                   <select

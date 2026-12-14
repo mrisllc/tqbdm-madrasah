@@ -49,8 +49,8 @@ export const PublicModals: React.FC<PublicModalsProps> = ({
     <>
       {selectedNotice && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-xl bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden" role="dialog">
-            <div className="flex items-center justify-between px-6 py-4 bg-[#0F5132] text-white print:hidden">
+          <div className="w-full max-w-xl bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-6 py-4 bg-[#0F5132] text-white shrink-0 print:hidden">
               <h3 className="text-sm font-bold">{p.noticeModalTitle}</h3>
               <div className="flex items-center gap-2">
                 {selectedNotice.fileDataUrl && (
@@ -75,7 +75,7 @@ export const PublicModals: React.FC<PublicModalsProps> = ({
                 </button>
               </div>
             </div>
-            <div className="p-6 space-y-4">
+            <div className="p-5 sm:p-6 space-y-4 overflow-y-auto">
               <div className="text-xs text-slate-500 font-numeric flex items-center gap-2">
                 <span>{selectedNotice.publishedDate}</span>
                 <span>·</span>
@@ -99,14 +99,14 @@ export const PublicModals: React.FC<PublicModalsProps> = ({
 
       {activeLeader && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden" role="dialog">
-            <div className="flex items-center justify-between px-6 py-4 bg-[#0F5132] text-white">
+          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
+            <div className="flex items-center justify-between px-5 sm:px-6 py-4 bg-[#0F5132] text-white shrink-0">
               <h3 className="text-sm font-bold">{lang === 'bn' ? activeLeader.titleBn : activeLeader.titleEn}</h3>
               <button onClick={onCloseLeader} className="p-1 text-emerald-100 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 space-y-4">
+            <div className="p-5 sm:p-6 space-y-4 overflow-y-auto">
               <div className="flex items-center gap-4">
                 <img
                   src={activeLeader.image}

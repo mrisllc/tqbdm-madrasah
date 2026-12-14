@@ -14,9 +14,12 @@ coverage/
 __pycache__/
 .aistudio/
 android/.gradle/
+android/.idea/
+android/local.properties
+android/*.iml
+android/app/*.iml
 android/build/
 android/app/build/
 android/app/src/main/assets/www/
 *.apk
 *.aab
-

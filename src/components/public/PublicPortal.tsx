@@ -18,7 +18,8 @@ import {
   SiteSettings,
   AdmissionApplication,
   AdmissionCircular,
-  ContactInquiry
+  ContactInquiry,
+  Student
 } from '../../types';
 import { getPortalStrings } from '../../i18n/portalStrings';
 import { translations } from '../../i18n/translations';
@@ -38,6 +39,7 @@ interface PublicPortalProps {
   projects: DonorProject[];
   results: StudentResultRecord[];
   resultPdfs: ResultPdfSheet[];
+  students: Student[];
   siteSettings: SiteSettings;
   circular: AdmissionCircular;
   admissions: AdmissionApplication[];
@@ -53,6 +55,7 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
   notices,
   results,
   resultPdfs,
+  students,
   siteSettings,
   circular,
   admissions,
@@ -257,6 +260,7 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
               notices={notices}
               results={results}
               resultPdfs={resultPdfs}
+              students={students}
               siteSettings={siteSettings}
               onSelectNotice={(n) => setSelectedNotice(n)}
               onSaveInquiry={onSaveInquiry}

@@ -148,7 +148,7 @@ export const GuardianPortal: React.FC<GuardianPortalProps> = ({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2 text-center text-xs">
                   <div className="p-3 bg-slate-50 rounded-lg">
                     <span className="text-slate-500 block">{t.rollCol}</span>
                     <span className="font-mono font-bold text-slate-900 text-sm">
@@ -169,7 +169,7 @@ export const GuardianPortal: React.FC<GuardianPortalProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-2 text-xs text-slate-500 flex justify-between">
+                <div className="pt-2 text-xs text-slate-500 flex flex-wrap justify-between gap-2">
                   <span>{lang === 'bn' ? 'রক্তের গ্রুপ:' : 'Blood Group:'} <strong className="font-mono text-slate-700">{child.bloodGroup}</strong></span>
                   <span>{lang === 'bn' ? 'ভর্তি শিক্ষাবর্ষ:' : 'Admission Year:'} <strong className="font-mono text-slate-700">{formatNumber(child.admissionYear, lang)}</strong></span>
                 </div>
@@ -242,7 +242,7 @@ export const GuardianPortal: React.FC<GuardianPortalProps> = ({
                 {/* Assigned Officer & Action Note */}
                 {actionNote && (
                   <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-lg text-xs space-y-1">
-                    <div className="flex items-center justify-between text-emerald-950 font-semibold">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-emerald-950 font-semibold">
                       <span>{t.assignedOfficerCol}: {officer}</span>
                       {griv.deadline && <span className="font-mono font-normal">{lang === 'bn' ? 'মেয়াদ:' : 'Deadline:'} {griv.deadline}</span>}
                     </div>
@@ -251,7 +251,7 @@ export const GuardianPortal: React.FC<GuardianPortalProps> = ({
                 )}
 
                 {/* Guardian Feedback Section */}
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                   {griv.guardianRating ? (
                     <div className="flex items-center gap-2">
                       <span className="text-slate-600 font-medium">{lang === 'bn' ? 'অভিভাবকের রেটিং:' : 'Your Rating:'}</span>
@@ -287,15 +287,15 @@ export const GuardianPortal: React.FC<GuardianPortalProps> = ({
       {/* New Grievance Modal */}
       {newComplaintModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden" role="dialog">
-            <div className="flex items-center justify-between px-6 py-4 bg-emerald-900 text-white">
+          <div className="w-full max-w-lg bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col" role="dialog">
+            <div className="flex items-center justify-between px-6 py-4 bg-emerald-900 text-white shrink-0">
               <h3 className="text-base font-semibold">{t.submitGrievanceBtn}</h3>
               <button onClick={() => setNewComplaintModal(false)} className="p-1 text-emerald-200 hover:text-white rounded">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleGrievanceSubmit} className="p-6 space-y-4">
+            <form onSubmit={handleGrievanceSubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
@@ -381,7 +381,7 @@ export const GuardianPortal: React.FC<GuardianPortalProps> = ({
       {/* Rating & Feedback Modal */}
       {feedbackModalId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-sm bg-white rounded-xl shadow-2xl border border-slate-200 p-6 space-y-4" role="dialog">
+          <div className="w-full max-w-sm bg-white rounded-xl shadow-2xl border border-slate-200 p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto" role="dialog">
             <h3 className="text-base font-bold text-slate-900">
               {lang === 'bn' ? 'সমাধানের মান মূল্যায়ন করুন' : 'Rate Resolution Quality'}
             </h3>

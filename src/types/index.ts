@@ -1,15 +1,30 @@
 export type Language = 'bn' | 'en';
 
+export type ThemeMode = 'light' | 'dark';
+
 export type PublicSection =
   | 'home'
   | 'about'
   | 'administration'
+  | 'directors_messages'
+  | 'code_of_conduct'
+  | 'branches'
   | 'academic'
+  | 'daily_diary'
+  | 'academic_calendar'
   | 'admission'
-  | 'notices'
+  | 'admit_card'
   | 'results'
+  | 'exam_schedule'
+  | 'certificates'
+  | 'student_info'
+  | 'student_attendance'
+  | 'staff_attendance'
+  | 'residential'
+  | 'notices'
   | 'gallery'
-  | 'contact';
+  | 'contact'
+  | 'boys_branch';
 
 export type AdminViewTab =
   | 'public'
