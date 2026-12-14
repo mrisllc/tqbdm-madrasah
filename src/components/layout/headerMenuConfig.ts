@@ -73,6 +73,12 @@ export const publicHeaderMenuItems: HeaderMenuItem[] = [
         labelBn: 'ভর্তি',
         labelEn: 'Admission',
         section: 'admission'
+      },
+      {
+        id: 'sub_gallery',
+        labelBn: 'ফটো গ্যালারি ও অনুষ্ঠানমালা',
+        labelEn: 'Photo Gallery & Events',
+        section: 'gallery'
       }
     ]
   },

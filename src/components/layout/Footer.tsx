@@ -32,7 +32,8 @@ export const Footer: React.FC<FooterProps> = ({
     { labelBn: 'প্রবেশ পত্র', labelEn: 'Admit Card', section: 'admit_card' },
     { labelBn: 'দৈনিক ডায়রী-শীট', labelEn: 'Daily Diary Sheet', section: 'daily_diary' },
     { labelBn: 'শিক্ষার্থীদের তথ্য', labelEn: 'Student Records', section: 'student_info' },
-    { labelBn: 'শিক্ষকমণ্ডলী', labelEn: 'Faculty Members', section: 'administration' }
+    { labelBn: 'শিক্ষকমণ্ডলী', labelEn: 'Faculty Members', section: 'administration' },
+    { labelBn: 'ফটো গ্যালারি', labelEn: 'Photo Gallery', section: 'gallery' }
   ];
 
   const importantLinks = [

@@ -7,7 +7,8 @@ import {
   FileDown,
   ArrowRight,
   ArrowLeft,
-  Home
+  Home,
+  Images
 } from 'lucide-react';
 import {
   Language,
@@ -24,7 +25,8 @@ import {
   Student
 } from '../../types';
 import { getPortalStrings } from '../../i18n/portalStrings';
-import { translations } from '../../i18n/translations';
+import { translations, formatNumber } from '../../i18n/translations';
+import { galleryPhotos } from '../../data/galleryData';
 import { BreakingTicker } from './BreakingTicker';
 import { HeroSlider } from './HeroSlider';
 import { PublicSidebar } from './PublicSidebar';
@@ -260,6 +262,52 @@ export const PublicPortal: React.FC<PublicPortalProps> = ({
                     </button>
                   </div>
                 ))}
+              </section>
+
+              <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                  <h2 className="text-base sm:text-lg font-bold text-[#0F5132] dark:text-emerald-400 flex items-center gap-2">
+                    <Images className="w-5 h-5 text-[#D97706] shrink-0" />
+                    <span>{lang === 'bn' ? 'অনুষ্ঠান ও ছবি গ্যালারি' : 'Events & Photo Gallery'}</span>
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSelectSection('gallery');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="text-xs font-bold text-[#0F5132] dark:text-emerald-400 hover:text-[#D97706] cursor-pointer"
+                  >
+                    {lang === 'bn'
+                      ? `সকল ${formatNumber(galleryPhotos.length, 'bn')}টি ছবি দেখুন →`
+                      : `View All ${galleryPhotos.length} Photos →`}
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {galleryPhotos.slice(0, 6).map((photo) => (
+                    <button
+                      key={photo.id}
+                      type="button"
+                      onClick={() => {
+                        onSelectSection('gallery');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="text-left rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-[#0F5132] transition-colors group cursor-pointer"
+                    >
+                      <div className="h-28 sm:h-32 overflow-hidden">
+                        <img
+                          src={photo.image}
+                          alt={lang === 'bn' ? photo.titleBn : photo.titleEn}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      <p className="p-2 text-[11px] font-semibold text-slate-800 dark:text-slate-200 line-clamp-1">
+                        {lang === 'bn' ? photo.titleBn : photo.titleEn}
+                      </p>
+                    </button>
+                  ))}
+                </div>
               </section>
             </>
           ) : activeSection === 'admission' ? (

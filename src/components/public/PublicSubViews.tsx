@@ -22,8 +22,7 @@ import {
 } from '../../types';
 import {
   institutionProfile,
-  teachersDirectory,
-  galleryItems
+  teachersDirectory
 } from '../../data/institutionalData';
 import { getPortalStrings } from '../../i18n/portalStrings';
 import { formatNumber } from '../../i18n/translations';
@@ -33,6 +32,7 @@ import { InstitutionSectionsView } from './InstitutionSectionsView';
 import { AcademicExtraViews } from './AcademicExtraViews';
 import { StudentDirectoryPublicView } from './StudentDirectoryPublicView';
 import { AboutHistoryView } from './AboutHistoryView';
+import { GalleryView } from './GalleryView';
 
 interface PublicSubViewsProps {
   lang: Language;
@@ -230,33 +230,7 @@ export const PublicSubViews: React.FC<PublicSubViewsProps> = ({
   }
 
   if (section === 'gallery') {
-    return (
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
-        <div className="border-b border-slate-200 pb-3">
-          <h2 className="text-2xl font-bold text-[#0F5132]">{p.menuGallery}</h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {galleryItems.map((item) => (
-            <div key={item.id} className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
-              <img
-                src={item.image}
-                alt={lang === 'bn' ? item.titleBn : item.titleEn}
-                referrerPolicy="no-referrer"
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-4 space-y-1">
-                <h3 className="text-sm font-bold text-slate-900">
-                  {lang === 'bn' ? item.titleBn : item.titleEn}
-                </h3>
-                <p className="text-xs text-slate-600">
-                  {lang === 'bn' ? item.captionBn : item.captionEn}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+    return <GalleryView lang={lang} />;
   }
 
   return (
